@@ -1,0 +1,236 @@
+/* The launch reel: the stage on the left, its settings and the download on the side. */
+.reel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 64px;
+}
+
+.reel-main {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Tall formats are capped by the screen's height, so they never scroll off. */
+.reel-stage {
+  position: relative;
+  justify-self: center;
+  width: min(100%, calc((100svh - 160px) * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #00aeff;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 18px 40px -24px rgb(0 108 157 / 0.45);
+}
+
+.reel-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.reel-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.reel-transport {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.reel-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue-100);
+  color: var(--brand);
+  font-size: 11px;
+  letter-spacing: -0.1em;
+}
+
+.reel-time {
+  min-width: 9ch;
+  color: var(--ink-quiet);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.reel-panel {
+  position: sticky;
+  top: 28px;
+  display: grid;
+  gap: 22px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+}
+
+.reel-group {
+  display: grid;
+  gap: 8px;
+}
+
+.reel-group > .mono-label {
+  color: var(--ink);
+}
+
+.reel-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.reel-note {
+  margin: 0;
+  color: var(--ink-body);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.reel-panel select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink-body);
+  font: inherit;
+  font-size: 14px;
+}
+
+.reel-upload {
+  position: relative;
+  margin-top: -12px;
+  padding: 10px;
+  border: 1px dashed var(--blue-300);
+  border-radius: var(--radius-sm);
+  color: var(--ink-quiet);
+  font-size: 13px;
+  text-align: center;
+  transition: background 160ms ease;
+}
+
+.reel-upload:hover {
+  background: var(--blue-100);
+}
+
+.reel-upload.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.reel-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.reel-segments {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--gray-100);
+}
+
+.reel-segments button {
+  padding: 7px 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-quiet);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.reel-segments button[aria-checked="true"] {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.reel-panel button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.reel-actions .hl-button {
+  width: 100%;
+}
+
+.reel-progress {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--brand) calc(var(--at) * 100%), var(--blue-100) 0);
+}
+
+.reel-error {
+  color: #d33;
+}
+
+.reel-switch,
+.reel-slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reel-switch .mono-label {
+  color: var(--ink);
+}
+
+.reel-riso {
+  display: grid;
+  gap: 12px;
+  margin: 6px 0 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 2px dotted rgb(0 175 255 / 0.4);
+}
+
+.reel-slider {
+  display: grid;
+  gap: 6px;
+}
+
+.reel-reset {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-quiet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .reel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reel-panel {
+    position: static;
+  }
+}

@@ -1,0 +1,574 @@
+/* ─── Shell ─────────────────────────────────────────────────────────────── */
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  min-height: 100svh;
+}
+
+.main {
+  min-width: 0;
+  padding: 28px var(--gutter) 0;
+  animation: page-in 320ms var(--ease-out) both;
+}
+
+/* Switching tabs: a short, soft settle. Kept brief since it happens often. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main {
+    animation-name: page-in-reduced;
+  }
+  @keyframes page-in-reduced {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* ─── Sidebar ───────────────────────────────────────────────────────────── */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding: 24px 22px 20px 26px;
+  border-right: 2px dotted rgb(0 175 255 / 0.55);
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+/* The social avatar: the white 3D symbol on a glossy blue tile. */
+.sidebar-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--brand);
+  box-shadow:
+    inset -6px 7px 12px rgb(255 255 255 / 0.45),
+    inset 0 -2px 8px rgb(0 0 0 / 0.18);
+  transition: transform 340ms var(--ease-spring);
+}
+
+.sidebar-mark:active {
+  transform: scale(0.94);
+  transition-duration: 120ms;
+}
+
+.sidebar-mark img {
+  width: 76%;
+}
+
+.sidebar-title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.sidebar-menu {
+  display: none;
+}
+
+.sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -12px;
+  padding: 0 12px;
+  scrollbar-width: none;
+}
+
+.sidebar-nav ul {
+  position: relative;
+  margin: 0;
+  padding: 4px 0 16px;
+  list-style: none;
+}
+
+.sidebar-group {
+  padding: 18px 0 6px;
+  color: var(--ink-quiet);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sidebar-group:first-child {
+  padding-top: 0;
+}
+
+.sidebar-row a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--blue-500);
+  transition: color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sidebar-row a[aria-current="page"] {
+  color: var(--brand);
+}
+
+.sidebar-outline {
+  --outset: 10px;
+  --radius: 10px;
+  --dot: 2.6px;
+  --dot-gap: 6.5px;
+}
+
+.sidebar-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 2px dotted rgb(0 175 255 / 0.4);
+}
+
+.sidebar-foot-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.sidebar-foot-text a {
+  text-decoration: none;
+}
+
+.sidebar-foot-text span {
+  color: var(--ink-quiet);
+}
+
+/* ─── Sound toggle: fixed to the top right, as on hardlaunch.company ─────── */
+
+.site-sound {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 45;
+}
+
+/* ─── The guide: every chapter in one scroll ────────────────────────────── */
+
+.chapter {
+  scroll-margin-top: 28px;
+}
+
+.chapter + .chapter {
+  margin-top: 56px;
+  padding-top: 72px;
+  border-top: 2px dotted rgb(0 175 255 / 0.5);
+}
+
+/* The last chapter can always reach the top of the screen, so jumping to it
+   (and the URL that follows the scroll) lands on it. */
+.chapter:last-child {
+  min-height: calc(100svh - 28px);
+  padding-bottom: 64px;
+}
+
+/* ─── Running head ──────────────────────────────────────────────────────── */
+
+.running-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin-bottom: 28px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.running-head span:last-child {
+  text-align: right;
+}
+
+/* ─── Page title ────────────────────────────────────────────────────────── */
+
+.divider {
+  margin-bottom: 48px;
+}
+
+.divider-title {
+  font-family: var(--font-sans);
+  font-size: clamp(56px, 8vw, 104px);
+  font-weight: 500;
+  letter-spacing: var(--track-title);
+  line-height: 0.95;
+}
+
+/* ─── Sections ──────────────────────────────────────────────────────────── */
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: 24px 40px;
+  padding: 44px 0;
+  border-top: 2px dotted rgb(0 175 255 / 0.5);
+}
+
+.section:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.divider + .section {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.section-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.section-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-title {
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: var(--track-title);
+  line-height: 1.05;
+}
+
+.section-notes {
+  color: var(--ink-body);
+  font-size: 14.5px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.section-notes p + p {
+  margin-top: 0.7em;
+}
+
+.section-body {
+  min-width: 0;
+}
+
+/* ─── Dotted details (deck: Circle-dashed borders / outlines) ───────────── */
+
+.dotted {
+  border: 2px dotted var(--brand);
+  border-radius: var(--radius-lg);
+}
+
+.dotted-white {
+  border-color: #fff;
+}
+
+/* ─── Demo frame ────────────────────────────────────────────────────────── */
+
+.demo {
+  min-width: 0;
+}
+
+.demo-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.demo-label {
+  margin-right: auto;
+}
+
+.demo-tabs button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--blue-500);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.demo-tabs button[aria-selected="true"] {
+  background: var(--blue-100);
+  color: var(--brand);
+}
+
+.demo-tabs button:active {
+  transform: scale(0.97);
+}
+
+.demo-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+}
+
+.demo-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.demo-paper {
+  border: 2px dotted rgb(0 175 255 / 0.6);
+}
+
+.demo-white {
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 108 157 / 0.08), 0 0 0 1px rgb(0 175 255 / 0.12);
+}
+
+.demo-blue {
+  background: var(--brand);
+  color: #fff;
+}
+
+.demo-sky {
+  background: linear-gradient(to bottom, var(--brand), var(--blue-200) 70%, #fff);
+  color: #fff;
+}
+
+.demo-none {
+  padding: 0;
+}
+
+/* ─── Code ──────────────────────────────────────────────────────────────── */
+
+.code-block {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 175 255 / 0.18);
+}
+
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 14px;
+  border-bottom: 2px dotted rgb(0 175 255 / 0.35);
+}
+
+.code-block pre {
+  margin: 0;
+  overflow: auto;
+  padding: 14px 16px 18px;
+  color: var(--blue-700);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.c-comment {
+  color: var(--gray-500);
+}
+
+.c-string {
+  color: #c4009f;
+}
+
+.c-number {
+  color: #c25f00;
+}
+
+.c-keyword {
+  color: #4a3dff;
+}
+
+.c-tag {
+  color: var(--blue-500);
+}
+
+.c-var {
+  color: #008a3c;
+}
+
+.copy-button {
+  display: inline-grid;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue-100);
+  color: var(--brand);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: transform 160ms var(--ease-out);
+}
+
+.copy-button:active {
+  transform: scale(0.96);
+}
+
+/* The two labels share one cell and crossfade, so the button never resizes. */
+.copy-label {
+  grid-area: 1 / 1;
+  text-align: center;
+  transition: opacity 160ms ease, filter 160ms ease;
+}
+
+.copy-label[data-hidden] {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+/* ─── Page footer ───────────────────────────────────────────────────────── */
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  padding: 28px 0 40px;
+  border-top: 2px dotted rgb(0 175 255 / 0.5);
+}
+
+.page-footer-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  margin: -12px -16px;
+  border-radius: var(--radius);
+  font-size: 26px;
+  letter-spacing: var(--track-title);
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.page-footer-next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .page-footer-link:hover {
+    background: var(--blue-100);
+  }
+}
+
+/* ─── Small screens: the sidebar becomes a bar with a menu ──────────────── */
+
+@media (max-width: 899px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    height: auto;
+    padding: 12px 16px;
+    border-right: 0;
+    border-bottom: 2px dotted rgb(0 175 255 / 0.55);
+    background: rgb(250 255 246 / 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .sidebar-top {
+    margin: 0;
+  }
+
+  .sidebar-menu {
+    display: block;
+    margin-left: auto;
+    padding: 7px 12px;
+    border: 2px dotted var(--brand);
+    border-radius: 999px;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .sidebar-nav,
+  .sidebar-foot {
+    display: none;
+  }
+
+  .sidebar[data-open] .sidebar-nav {
+    display: block;
+    max-height: calc(100svh - 80px);
+    margin-top: 12px;
+  }
+
+  .main {
+    padding: 20px 16px 0;
+  }
+
+  .chapter {
+    scroll-margin-top: 76px;
+  }
+
+  .chapter + .chapter {
+    margin-top: 40px;
+    padding-top: 48px;
+  }
+
+  .chapter:last-child {
+    min-height: calc(100svh - 76px);
+  }
+
+  .site-sound {
+    top: 14px;
+    right: 96px;
+  }
+
+  .divider {
+    margin-bottom: 32px;
+  }
+
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 32px 0;
+  }
+
+  .demo-stage {
+    padding: 20px;
+  }
+}

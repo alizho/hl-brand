@@ -1,0 +1,50 @@
+.directory {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Repro Mono", ui-monospace, monospace;
+  overflow-anchor: none;
+}
+
+/* The vertical padding fills the gaps between rows, so the click area is continuous. */
+.directory-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 14px 0 14px 54px;
+  color: inherit;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.directory-head:focus-visible {
+  outline: 2px solid var(--brand, #00afff);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.directory-logo {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.directory-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+}
+
+.directory-date {
+  color: var(--brand, #00afff);
+}

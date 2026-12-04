@@ -1,0 +1,66 @@
+:root {
+  /* A spring with one soft overshoot. Browsers without linear() get the bezier. */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* How much larger than shown filtered SVG art is drawn (Safari draws SVG
+     filters at one pixel per CSS pixel, which looks soft on dense screens). */
+  --oversample: 3;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, 0.18 5%, 0.56 12%, 0.92 20%, 1.12 28%, 1.16 33%, 1.13 40%, 1.03 52%, 0.98 62%, 0.99 78%, 1);
+  }
+}
+
+.icon-button {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  border-radius: 20%;
+  background: none;
+  perspective: calc(var(--size) * 4);
+  /* Follows the cursor quickly while hovered, then springs back to rest. */
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
+  transition: transform 600ms var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon-button img {
+  position: absolute;
+  left: calc((1 - var(--oversample)) * 50%);
+  top: calc((1 - var(--oversample)) * 50%);
+  display: block;
+  width: calc(var(--oversample) * 100%);
+  height: calc(var(--oversample) * 100%);
+  max-width: none;
+  object-fit: contain;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(calc(var(--press, 1) / var(--oversample)));
+  transition: transform 600ms var(--ease-spring);
+  -webkit-user-drag: none;
+}
+
+.icon-button[data-tracking],
+.icon-button[data-tracking] img {
+  transition: transform 140ms var(--ease-out);
+}
+
+.icon-button:active {
+  --press: 0.94;
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid var(--brand, #00afff);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-button,
+  .icon-button img {
+    transition: none;
+  }
+}

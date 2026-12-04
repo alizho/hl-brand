@@ -1,0 +1,64 @@
+/* A ring of small dots that circle clockwise. useDotOutline springs --y and --h
+   to the hovered row's top and height. */
+.dot-outline {
+  --dot: 3px; /* size of each dot */
+  --dot-gap: 7.5px; /* center to center */
+  --dot-step: 600ms; /* time for each dot to reach the next one's place */
+  --outset: 20px; /* how far it reaches past the list's sides */
+  --radius: 14px; /* corner rounding */
+  --dot-color: var(--brand, #00afff);
+  position: absolute;
+  left: calc(var(--outset) * -1);
+  right: calc(var(--outset) * -1);
+  top: 0;
+  height: var(--h, 0px);
+  transform: translateY(var(--y, 0px));
+  opacity: 0;
+  pointer-events: none;
+  list-style: none;
+  transition: opacity 220ms ease-out;
+}
+
+.dot-outline[data-active] {
+  opacity: 1;
+  transition: opacity 120ms ease-out;
+}
+
+.dot-outline svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Zero-length dashes with round ends draw as circles. */
+.dot-outline rect {
+  x: calc(var(--dot) / 2);
+  y: calc(var(--dot) / 2);
+  width: calc(100% - var(--dot));
+  height: calc(100% - var(--dot));
+  rx: var(--radius);
+  fill: none;
+  stroke: var(--dot-color);
+  stroke-width: var(--dot);
+  stroke-linecap: round;
+  stroke-dasharray: 0 var(--dot-gap);
+  animation: dot-outline-march var(--dot-step) linear infinite paused;
+}
+
+.dot-outline[data-active] rect {
+  animation-play-state: running;
+}
+
+@keyframes dot-outline-march {
+  to {
+    stroke-dashoffset: calc(var(--dot-gap) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-outline rect {
+    animation: none;
+  }
+}

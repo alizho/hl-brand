@@ -1,0 +1,257 @@
+/* ─── Fonts ─────────────────────────────────────────────────────────────── */
+
+/* Display: Hardlaunch, the custom all-caps face the logo is drawn from. */
+@font-face {
+  font-family: "Hardlaunch";
+  src: url("/fonts/Hardlaunch-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Primary: Allo by Josh Puckett (github.com/joshpuckett/allo). One variable file: opsz 9–32, wght 100–900, ROND 0–100. */
+@font-face {
+  font-family: "Allo";
+  src: url("/fonts/AlloVariable.woff2") format("woff2-variations"), url("/fonts/AlloVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Supporting: ABC Repro Mono (Dinamo). */
+@font-face {
+  font-family: "Repro Mono";
+  src: url("/fonts/ABCReproMono-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ─── Tokens (Figma variables from the brand deck) ──────────────────────── */
+
+:root {
+  --paper: #fafff6;
+  --white: #ffffff;
+  --brand: #00afff;
+  --sky: #8cdbff;
+
+  --gray-100: #f0f5ee;
+  --gray-200: #dfe6de;
+  --gray-300: #c8d0ca;
+  --gray-400: #a6adab;
+  --gray-500: #767b7d;
+  --blue-100: #e6f7ff;
+  --blue-200: #abe5ff;
+  --blue-300: #81d7ff;
+  --blue-400: #00afff;
+  --blue-500: #0086c4;
+  --blue-600: #006c9d;
+  --blue-700: #044461;
+  --pink-200: #ffcdf6;
+  --pink-400: #ff98ec;
+  --pink-500: #ff60e2;
+  --yellow-400: #e6ff83;
+  --teal-400: #98ffc4;
+
+  /* Text. Brand blue for anything large; long reading copy steps down to
+     blue/600 so it clears 4.5:1 on paper. */
+  --ink: var(--brand);
+  --ink-body: var(--blue-600);
+  --ink-quiet: #4e9cc2;
+
+  --font-display: "Hardlaunch", "Allo", system-ui, sans-serif;
+  --font-sans: "Allo", system-ui, sans-serif;
+  --font-mono: "Repro Mono", ui-monospace, monospace;
+
+  /* Allo is set tight, as in the deck (-0.07em at title sizes). */
+  --track-title: -0.07em;
+  --track-body: -0.02em;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+
+  --sidebar: 248px;
+  --gutter: clamp(16px, 4vw, 56px);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, 0.18 5%, 0.56 12%, 0.92 20%, 1.12 28%, 1.16 33%, 1.13 40%, 1.03 52%, 0.98 62%, 0.99 78%, 1);
+  }
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Scroll is locked to the page: no rubber-band overscroll past either end. */
+html {
+  overscroll-behavior: none;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  overscroll-behavior: none;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: var(--track-body);
+  /* Allo is always set at half roundness. */
+  font-variation-settings: "ROND" 50;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* The deck's soft blue vignette around every slide, fixed to the window. */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 110px rgb(140 219 255 / 0.32);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* ─── Cursors (the site's own, from hard-launch/public/assets/cursors) ──── */
+
+html,
+body {
+  cursor: url("/cursors/arrow.png") 4 4, auto;
+  cursor: -webkit-image-set(url("/cursors/arrow.png") 1x, url("/cursors/arrow@2x.png") 2x) 4 4, auto;
+}
+
+a,
+button,
+[role="tab"],
+label:has(input),
+input[type="range"],
+input[type="checkbox"],
+summary {
+  cursor: url("/cursors/point.png") 16 3, pointer;
+  cursor: -webkit-image-set(url("/cursors/point.png") 1x, url("/cursors/point@2x.png") 2x) 16 3, pointer;
+}
+
+.playground-logo {
+  cursor: url("/cursors/open.png") 20 24, grab;
+  cursor: -webkit-image-set(url("/cursors/open.png") 1x, url("/cursors/open@2x.png") 2x) 20 24, grab;
+}
+
+html.is-grabbing,
+html.is-grabbing * {
+  cursor: url("/cursors/grab.png") 19 22, grabbing !important;
+  cursor: -webkit-image-set(url("/cursors/grab.png") 1x, url("/cursors/grab@2x.png") 2x) 19 22, grabbing !important;
+  user-select: none;
+}
+
+/* ─── Shared type ───────────────────────────────────────────────────────── */
+
+.mono-label,
+.caption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.caption {
+  color: var(--ink-quiet);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.prose {
+  max-width: 60ch;
+  color: var(--ink-body);
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.prose p + p {
+  margin-top: 0.8em;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ─── Entrance (lib/reveal.ts): blurred and a little low, then sharp ───── */
+
+[data-reveal] {
+  --fade: 700ms;
+  transition:
+    opacity var(--fade) var(--ease-out) var(--delay, 0ms),
+    transform var(--fade) var(--ease-out) var(--delay, 0ms),
+    filter var(--fade) var(--ease-out) var(--delay, 0ms);
+}
+
+[data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transition: opacity 200ms ease-out;
+  }
+  [data-reveal]:not([data-shown]) {
+    transform: none;
+    filter: none;
+  }
+}

@@ -1,0 +1,33 @@
+/* Sizes are the deck's pill (39px type, 20px radius at 1920) scaled down.
+   Every measurement is in em, so the gloss scales with the type. */
+.pill {
+  --pill-fill: #82d7ff;
+  --pill-ink: #0089c8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.366em 0.523em;
+  border-radius: 0.523em;
+  background: var(--pill-fill);
+  color: var(--pill-ink);
+  font-family: "Repro Mono", ui-monospace, monospace;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* Gloss: a soft white highlight from the top right, a crisp dark lip along
+     the top, and a faint shade pooling at the bottom. */
+  box-shadow:
+    inset -0.395em 0.419em 0.693em rgb(255 255 255 / 0.74),
+    inset 0 0.099em 0.099em rgb(0 0 0 / 0.25),
+    inset 0 -0.052em 0.38em rgb(0 0 0 / 0.25);
+}
+
+.pill-sm {
+  font-size: 11px;
+}
+
+.pill-lg {
+  font-size: 24px;
+}

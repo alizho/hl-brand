@@ -1,0 +1,46 @@
+/* The sky: brand blue underneath, the cloud canvas over it, paper grain on top.
+   Content sits above all three. */
+.sky {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #00afff;
+}
+
+/* Until WebGL is drawing (or if it can't), a plain gradient stands in. */
+.sky:not([data-shader]) {
+  background: linear-gradient(to bottom, #00afff var(--sky-top, 0%), #fff 100%);
+}
+
+.sky-canvas {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sky-flip .sky-canvas {
+  transform: scaleY(-1);
+}
+
+/* Paper specks over the sky, under the content (lib/riso.ts makes the tile). */
+.riso-grain {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: none;
+  background: var(--riso-paper-tile) 0 0 / var(--riso-tile-size);
+  opacity: var(--riso-grain);
+  pointer-events: none;
+}
+
+.sky[data-riso="on"] > .riso-grain {
+  display: block;
+}
+
+.sky-content {
+  position: relative;
+  height: 100%;
+}
