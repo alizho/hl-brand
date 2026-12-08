@@ -6,10 +6,7 @@ export function Overview() {
 
       <Divider title="Overview" />
 
-      <Section
-        title="Brand idea"
-        notes={<p>The strategy guide for your launch. Your company is the new release, and we make the issue that gets everyone excited for it.</p>}
-      >
+      <Section title="Brand idea">
         <div className="prose overview-lede">
           <p className="overview-big">
             <span>Everyone wants to root for someone.</span> <span>We’ll make them root for your hard launch.</span>
@@ -21,7 +18,7 @@ export function Overview() {
         </div>
       </Section>
 
-      <Section title="Positioning" notes={<p>Why Hard Launch exists, in one breath.</p>}>
+      <Section title="Positioning">
         <div className="prose">
           <p>
             Every company gets one first impression. Most spend years building something good and then a week figuring out how to tell
