@@ -238,9 +238,9 @@ function drawRaster(ctx: CanvasRenderingContext2D, r: Raster, x: number, y: numb
 // The cloud shader, drawn either smooth over the bottom band at half size, or
 // (riso) over the whole frame at full size, where its halftone screen prints
 // the sky as blue dots that shrink to nothing as it turns white.
-type CloudLook = { top: number; px: number; riso: RisoSettings | null };
+export type CloudLook = { top: number; px: number; riso: RisoSettings | null };
 
-function cloudLayer(width: number, height: number) {
+export function cloudLayer(width: number, height: number) {
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(width));
   canvas.height = Math.max(1, Math.round(height));
@@ -289,7 +289,7 @@ function cloudLayer(width: number, height: number) {
 }
 
 // White paper specks, as in lib/riso.ts, as a repeating tile.
-function grainTile() {
+export function grainTile() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = GRAIN_TILE;
   const ctx = canvas.getContext("2d")!;

@@ -9,6 +9,7 @@ import { Applications } from "./pages/Applications";
 import { Color } from "./pages/Color";
 import { Components } from "./pages/Components";
 import { Downloads } from "./pages/Downloads";
+import { Halftone } from "./pages/Halftone";
 import { Iconography } from "./pages/Iconography";
 import { Imagery } from "./pages/Imagery";
 import { LaunchReel } from "./pages/LaunchReel";
@@ -33,6 +34,7 @@ const PAGES: Record<string, ComponentType> = {
   "/applications": Applications,
   "/downloads": Downloads,
   "/launch-reel": LaunchReel,
+  "/halftone": Halftone,
 };
 
 export function App() {
