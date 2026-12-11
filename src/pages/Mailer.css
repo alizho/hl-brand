@@ -1,0 +1,577 @@
+/* The mailer box tool. Built on the launch reel's layout (LaunchReel.css) and
+   the halftone panel bits (Halftone.css); these are only what it adds. */
+
+.mb-main {
+  gap: 20px;
+}
+
+.mb-card {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+}
+
+.mb-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.mb-card-head > .mono-label {
+  color: var(--ink);
+}
+
+.mb-hint {
+  margin: 0;
+}
+
+/* ─── 3D ─── */
+
+.mb-stage {
+  position: relative;
+  height: min(480px, 58svh);
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 6px);
+  perspective: 1600px;
+  touch-action: none;
+  cursor: url("/cursors/open.png") 20 24, grab;
+  cursor: -webkit-image-set(url("/cursors/open.png") 1x, url("/cursors/open@2x.png") 2x) 20 24, grab;
+}
+
+.mb-lift,
+.mb-scene,
+.mb-group {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.mb-lift {
+  top: 50%;
+  left: 50%;
+}
+
+/* The lid button swings the lid (and lifts the box to keep it framed). A
+   dragged slider moves it with no transition at all, so it stays under the
+   hand. Opening takes its time; closing is quicker. */
+.mb-stage[data-tween] .mb-lift,
+.mb-stage[data-tween] .mb-group {
+  transition: transform var(--lid-ms, 600ms) var(--ease-in-out);
+}
+
+/* A new size morphs the box rather than swapping it. */
+.mb-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  outline: 1px solid rgb(0 0 0 / 0.04);
+  transition:
+    width 420ms var(--ease-in-out),
+    height 420ms var(--ease-in-out),
+    margin 420ms var(--ease-in-out),
+    transform 420ms var(--ease-in-out),
+    clip-path 420ms var(--ease-in-out),
+    background-color 200ms ease;
+}
+
+.mb-face[data-both] {
+  backface-visibility: visible;
+}
+
+/* Hovering a part anywhere lights it up on the box: a blue tint with the
+   landing page's diagonal placeholder stripes, so it shows on any print. */
+.mb-face::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    repeating-linear-gradient(135deg, rgb(0 174 255 / 0.22) 0 10px, transparent 10px 20px),
+    rgb(0 175 255 / 0.16);
+  box-shadow: inset 0 0 0 3px var(--brand);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.mb-face[data-lit]::after {
+  opacity: 1;
+}
+
+/* New art develops in, like a print; a turn rotates it the short way. */
+.mb-face-art {
+  position: absolute;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition:
+    opacity 320ms var(--ease-out),
+    filter 320ms var(--ease-out),
+    width 380ms var(--ease-in-out),
+    height 380ms var(--ease-in-out),
+    left 380ms var(--ease-in-out),
+    top 380ms var(--ease-in-out),
+    transform 380ms var(--ease-in-out);
+
+  @starting-style {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+.mb-face-shade {
+  position: absolute;
+  inset: 0;
+  background: #062b3d;
+  pointer-events: none;
+}
+
+.mb-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 60 90 / 0.28), rgb(0 60 90 / 0) 100%);
+  pointer-events: none;
+}
+
+.mb-reset {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+}
+
+.mb-open {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 7ch;
+  align-items: center;
+  gap: 14px;
+}
+
+.mb-lid {
+  min-width: 11ch;
+}
+
+.mb-open-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Dieline ─── */
+
+.mb-dieline {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 6px);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--gray-100);
+}
+
+/* ─── Zoom ─── */
+
+.mb-zoom {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.mb-zoom[data-zoomed] {
+  touch-action: none;
+  cursor: url("/cursors/open.png") 20 24, grab;
+  cursor: -webkit-image-set(url("/cursors/open.png") 1x, url("/cursors/open@2x.png") 2x) 20 24, grab;
+}
+
+.mb-zoom-content {
+  transform-origin: 0 0;
+}
+
+/* Buttons glide; pinch, scroll and drag follow the hand directly. */
+.mb-zoom-content[data-glide] {
+  transition: transform 260ms var(--ease-out);
+}
+
+.mb-zoom-bar {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 0 0 1px var(--gray-200), 0 6px 18px -10px rgb(0 108 157 / 0.4);
+  cursor: default;
+}
+
+.mb-zoom-btn,
+.mb-zoom-pct {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--brand);
+  transition: background-color 160ms ease, transform 120ms var(--ease-out), opacity 160ms ease;
+}
+
+.mb-zoom-btn {
+  width: 28px;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.mb-zoom-pct {
+  min-width: 6ch;
+  padding: 0 6px;
+  color: var(--ink-body);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mb-zoom-btn:hover:not(:disabled),
+  .mb-zoom-pct:hover {
+    background: var(--blue-100);
+  }
+}
+
+.mb-zoom-btn:active:not(:disabled),
+.mb-zoom-pct:active {
+  transform: scale(0.94);
+}
+
+.mb-zoom-btn:disabled {
+  opacity: 0.35;
+}
+
+/* Dragging a file in: the dotted outline the other tools use. */
+.mb-dieline::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px dotted var(--blue-300);
+  border-radius: calc(var(--radius-lg) - 12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.mb-dieline[data-dropping]::after {
+  opacity: 1;
+}
+
+/* A new size redraws the sheet: it settles in rather than snapping. */
+.mb-swap {
+  transition:
+    opacity 280ms var(--ease-out),
+    filter 280ms var(--ease-out),
+    transform 280ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.985);
+  }
+}
+
+.mb-art-img {
+  transition: opacity 320ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* Button labels that change (Open → Close, Download → Saved) blur across. */
+.mb-swap-text {
+  display: inline-block;
+  transition:
+    opacity 200ms var(--ease-out),
+    filter 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(3px);
+  }
+}
+
+.mb-fresh {
+  display: block;
+  transition:
+    opacity 240ms var(--ease-out),
+    filter 240ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+.mb-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 78svh;
+}
+
+.mb-hit {
+  fill: url(#mb-hatch);
+  fill-opacity: 0;
+  stroke: var(--brand);
+  stroke-width: 2.5px;
+  stroke-opacity: 0;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: fill-opacity 160ms ease, stroke-opacity 160ms ease;
+}
+
+.mb-hit[data-on] {
+  fill-opacity: 1;
+  stroke-opacity: 1;
+}
+
+.mb-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mb-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-left: 8px;
+  background: var(--c);
+}
+
+/* ─── Panel ─── */
+
+.mb-presets {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.mb-presets button {
+  min-width: 0;
+  font-size: 10.5px;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.mb .reel-actions {
+  gap: 10px;
+}
+
+/* ─── Parts table ─── */
+
+.mb-table-wrap {
+  overflow-x: auto;
+}
+
+.mb-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink-body);
+  font-size: 14px;
+}
+
+.mb-table th {
+  padding: 0 10px 8px 0;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mb-table td {
+  padding: 8px 10px 8px 0;
+  border-top: 1px solid var(--gray-100);
+  vertical-align: middle;
+}
+
+.mb-table td {
+  transition: background-color 140ms ease;
+}
+
+.mb-table tr[data-on] td {
+  background: var(--blue-100);
+}
+
+.mb-table td:first-child {
+  width: 64px;
+  padding-left: 6px;
+}
+
+.mb-num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mb-part {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.mb-table .mb-note {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  text-transform: none;
+}
+
+.mb-thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  max-height: 56px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px dashed var(--blue-300);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--blue-400);
+  font-size: 18px;
+  transition: transform 140ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
+}
+
+.mb-thumb[data-filled] {
+  border-style: solid;
+  border-color: var(--gray-200);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mb-thumb:hover {
+    border-color: var(--brand);
+    background-color: var(--blue-100);
+  }
+}
+
+.mb-thumb:active {
+  transform: scale(0.95);
+}
+
+.mb-thumb-art {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 260ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.mb-where {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--blue-100);
+  color: var(--blue-600);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.mb-where[data-where="Inside"] {
+  background: var(--pink-200);
+  color: #8a2a78;
+}
+
+.mb-where[data-where="Hidden"] {
+  background: var(--gray-100);
+  color: var(--gray-500);
+}
+
+.mb-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.mb-actions .ht-chip {
+  padding: 6px 8px;
+  font-size: 11px;
+}
+
+.mb-q {
+  margin-right: 4px;
+  color: #b7791f;
+}
+
+.mb-q[data-ok] {
+  color: #2f9e55;
+}
+
+.mb-q[data-low] {
+  color: #d33;
+}
+
+.mb .reel-panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mb .ht-swatches {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mb-table td:nth-child(2) {
+  min-width: 190px;
+}
+
+/* ─── Reduced motion: keep the fades that explain a change, drop the movement. ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-zoom-content[data-glide] {
+    transition: none;
+  }
+
+  .mb-face,
+  .mb-stage[data-tween] .mb-lift,
+  .mb-stage[data-tween] .mb-group {
+    transition: background-color 200ms ease;
+  }
+
+  .mb-face-art {
+    transition: opacity 200ms ease;
+
+    @starting-style {
+      filter: none;
+    }
+  }
+
+  .mb-swap,
+  .mb-swap-text,
+  .mb-fresh,
+  .mb-thumb-art {
+    transition: opacity 200ms ease;
+
+    @starting-style {
+      filter: none;
+      transform: none;
+    }
+  }
+
+  .mb-thumb:active {
+    transform: none;
+  }
+}

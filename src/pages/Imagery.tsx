@@ -77,7 +77,7 @@ export function Imagery() {
           </p>
         }
       >
-        <a href="/refraction.html" className="hl-button hl-button-solid imagery-tool-link">
+        <a href="/refraction" className="hl-button hl-button-solid imagery-tool-link">
           Open Refraction Studio
         </a>
       </Section>

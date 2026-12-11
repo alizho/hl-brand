@@ -15,8 +15,10 @@ import { Imagery } from "./pages/Imagery";
 import { LaunchReel } from "./pages/LaunchReel";
 import { Layout } from "./pages/Layout";
 import { Logo } from "./pages/Logo";
+import { Mailer } from "./pages/Mailer";
 import { Motion } from "./pages/Motion";
 import { Overview } from "./pages/Overview";
+import { Refraction } from "./pages/Refraction";
 import { Treatment } from "./pages/Treatment";
 import { Typography } from "./pages/Typography";
 
@@ -35,6 +37,8 @@ const PAGES: Record<string, ComponentType> = {
   "/downloads": Downloads,
   "/launch-reel": LaunchReel,
   "/halftone": Halftone,
+  "/mailer": Mailer,
+  "/refraction": Refraction,
 };
 
 export function App() {

@@ -17,5 +17,6 @@ export const NAV: NavItem[] = [
   { path: "/downloads", label: "Downloads", group: "Build" },
   { path: "/launch-reel", label: "Launch Reel", group: "Tools" },
   { path: "/halftone", label: "Halftone", group: "Tools" },
-  { path: "/refraction.html", label: "Refraction Studio", group: "Tools", external: true },
+  { path: "/mailer", label: "Mailer Box", group: "Tools" },
+  { path: "/refraction", label: "Refraction Studio", group: "Tools" },
 ];
