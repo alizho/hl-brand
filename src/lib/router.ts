@@ -36,7 +36,7 @@ const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matche
 // While a jump is in flight the URL is held at its target (the scroll spy
 // stays quiet), and if pictures above it load and push it down, it's put back.
 // Any scroll of your own lets go.
-let pin: { path: string; until: number } | null = null;
+let pin: { path: string; anchor?: string; until: number } | null = null;
 let pinTimer = 0;
 let lastScroll = 0;
 
@@ -49,17 +49,20 @@ function release() {
   spy();
 }
 
-export function scrollToChapter(path: string, smooth: boolean) {
-  const el = chapterEl(path);
+// The element a jump lands on: a section of the chapter when given its id.
+const targetEl = (path: string, anchor?: string) => (anchor && document.getElementById(anchor)) || chapterEl(path);
+
+export function scrollToChapter(path: string, smooth: boolean, anchor?: string) {
+  const el = targetEl(path, anchor);
   if (!el) return;
   el.scrollIntoView({ behavior: smooth && !reduceMotion() ? "smooth" : "instant", block: "start" });
-  pin = { path, until: performance.now() + (smooth ? 1600 : 1200) };
+  pin = { path, anchor, until: performance.now() + (smooth ? 1600 : 1200) };
   lastScroll = performance.now();
   clearInterval(pinTimer);
   pinTimer = window.setInterval(() => {
     if (!pin) return;
     const now = performance.now();
-    const target = chapterEl(pin.path);
+    const target = targetEl(pin.path, pin.anchor);
     // Only correct once the browser's own smooth scroll has finished.
     if (target && now - lastScroll > 120 && offTarget(target)) target.scrollIntoView({ behavior: "instant", block: "start" });
     if (now > pin.until) release();
@@ -107,15 +110,17 @@ window.addEventListener("popstate", () => {
   notify();
   // Moving within the guide scrolls; switching between the guide and a tool
   // remounts, and the guide finds its chapter when it mounts.
-  if (inGuide(from) && inGuide(current)) scrollToChapter(current, true);
+  if (inGuide(from) && inGuide(current)) scrollToChapter(current, true, location.hash.slice(1) || undefined);
   else if (!inGuide(current)) window.scrollTo({ top: 0 });
 });
 
-export function navigate(to: string) {
+/** Go to a path, or to a section of it with `/path#section-id`. */
+export function navigate(href: string) {
   const from = current;
-  if (to !== location.pathname) history.pushState(null, "", to);
+  const [to, anchor] = href.split("#");
+  if (href !== location.pathname + location.hash) history.pushState(null, "", href);
   notify();
-  if (inGuide(from) && inGuide(to)) scrollToChapter(to, true);
+  if (inGuide(from) && inGuide(to)) scrollToChapter(to, true, anchor);
   else if (!inGuide(to)) window.scrollTo({ top: 0 });
 }
 

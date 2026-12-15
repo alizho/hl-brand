@@ -66,7 +66,8 @@ function Guide() {
   // On arrival (a link, a reload, or back from a tool), go to the URL's chapter.
   useLayoutEffect(() => {
     const path = location.pathname.replace(/\/+$/, "") || "/";
-    if (path !== "/" && CHAPTERS.includes(path)) scrollToChapter(path, false);
+    const anchor = location.hash.slice(1) || undefined;
+    if (path !== "/" && CHAPTERS.includes(path)) scrollToChapter(path, false, anchor);
     else window.scrollTo({ top: 0 });
   }, []);
 

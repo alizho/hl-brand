@@ -24,6 +24,15 @@ const ICONS = ["archive", "news", "team", "x", "linkedin", "mail", "sound-on", "
 
 const GRADIENTS = ["sky", "horizon", "glow", "prism", "depth", "haze"];
 
+const BANNERS = [
+  { slug: "confetti-corner", name: "1" },
+  { slug: "unicorn-confetti", name: "2" },
+  { slug: "clouds-badge", name: "3" },
+  { slug: "confetti-center", name: "4" },
+  { slug: "clouds-pattern", name: "5" },
+  { slug: "unicorn-sky", name: "6" },
+];
+
 function saveText(name: string, text: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement("a");
@@ -48,7 +57,7 @@ export function Downloads() {
     <>
       <Divider title="Downloads" />
 
-      <Section title="Logos" notes={<p>Vector SVGs. The 3D versions use SVG filters; for tools that don’t support them, use the flat versions.</p>}>
+      <Section id="downloads-logos" title="Logos" notes={<p>Vector SVGs. The 3D versions use SVG filters; for tools that don’t support them, use the flat versions.</p>}>
         <div className="file-grid">
           {LOGOS.map((f) => (
             <FileCard key={f.href} f={f} />
@@ -56,7 +65,7 @@ export function Downloads() {
         </div>
       </Section>
 
-      <Section title="Icons" notes={<p>The 3D icon set as SVGs.</p>}>
+      <Section id="downloads-icons" title="Icons" notes={<p>The 3D icon set as SVGs.</p>}>
         <div className="file-grid file-grid-small">
           {ICONS.map((n) => (
             <FileCard key={n} f={{ name: n, href: `/brand/icons/3d-${n}.svg`, kind: "SVG", preview: `/brand/icons/3d-${n}.svg` }} />
@@ -64,7 +73,7 @@ export function Downloads() {
         </div>
       </Section>
 
-      <Section title="Gradients" notes={<p>The risograph gradient set, 2× PNG.</p>}>
+      <Section id="downloads-gradients" title="Gradients" notes={<p>The risograph gradient set, 2× PNG.</p>}>
         <div className="file-grid file-grid-small">
           {GRADIENTS.map((n) => (
             <a key={n} className="file-card file-card-full" href={`/brand/gradients/${n}.png`} download>
@@ -76,7 +85,19 @@ export function Downloads() {
         </div>
       </Section>
 
-      <Section title="Fonts" notes={<p>Hardlaunch is open source. Allo is by Josh Puckett, open source under the SIL OFL. Repro Mono is a commercial font from Dinamo: get a license before using it.</p>}>
+      <Section id="downloads-banners" title="Banners" notes={<p>Personal profile banners for LinkedIn, X and the like, PNG at 4:1.</p>}>
+        <div className="file-grid file-grid-banners">
+          {BANNERS.map((b) => (
+            <a key={b.slug} className="file-card file-card-full" href={`/brand/banners/${b.slug}.png`} download={`hard-launch-banner-${b.slug}.png`}>
+              <img src={`/brand/banners/${b.slug}.png`} alt="" loading="lazy" />
+              <span className="file-name">{b.name}</span>
+              <span className="mono-label file-kind">PNG ↓</span>
+            </a>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="downloads-fonts" title="Fonts" notes={<p>Hardlaunch is open source. Allo is by Josh Puckett, open source under the SIL OFL. Repro Mono is a commercial font from Dinamo: get a license before using it.</p>}>
         <div className="font-downloads">
           <a className="font-card" href="/fonts/Hardlaunch-Regular.woff2" download>
             <span className="font-card-sample" style={{ fontFamily: "var(--font-display)" }}>
@@ -107,7 +128,7 @@ export function Downloads() {
         </div>
       </Section>
 
-      <Section title="Tokens" notes={<p>Every color, font stack and easing as CSS custom properties or JSON, generated from the same data as this site.</p>}>
+      <Section id="downloads-tokens" title="Tokens" notes={<p>Every color, font stack and easing as CSS custom properties or JSON, generated from the same data as this site.</p>}>
         <div className="token-downloads">
           <button type="button" className="file-card" onClick={() => saveText("hard-launch-tokens.css", tokensCss(), "text/css")}>
             <span className="file-preview file-preview-code">--hl-brand: #00AFFF;</span>

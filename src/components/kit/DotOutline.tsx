@@ -44,7 +44,7 @@ export function useDotOutline() {
   // dot vanishes and another pops in a little way off.
   const fitDots = () => {
     const rect = outline.current?.querySelector("rect");
-    if (!rect) return;
+    if (!rect || m.current.raf) return;
     const gap = parseFloat(getComputedStyle(rect).strokeDasharray.split(/[\s,]+/).pop() ?? "");
     rect.removeAttribute("pathLength");
     const around = rect.getTotalLength();
@@ -77,10 +77,13 @@ export function useDotOutline() {
         e.at = e.goal;
         e.speed = 0;
       }
+      s.raf = 0;
+      draw();
       fitDots();
+      return;
     }
     draw();
-    s.raf = settled ? 0 : requestAnimationFrame(tick);
+    s.raf = requestAnimationFrame(tick);
   };
 
   /** Track the cursor's vertical speed. Put on the list's onPointerMove. */
@@ -114,6 +117,10 @@ export function useDotOutline() {
       draw();
       fitDots();
     } else {
+      // Rows can differ a lot in height (an open section list); spacing fitted
+      // to the old size would squash or stretch the dots on the way, then snap.
+      // Plain spacing while it springs; fitDots evens it out when it settles.
+      el.querySelector("rect")?.removeAttribute("pathLength");
       const speed = performance.now() - s.pointer.t < 80 ? s.pointer.speed : 0;
       const kick = Math.max(-OUTLINE.maxKick, Math.min(OUTLINE.maxKick, speed * OUTLINE.kick));
       if (Math.sign(kick) === s.direction) (s.direction > 0 ? s.bottom : s.top).speed += kick;
@@ -126,15 +133,47 @@ export function useDotOutline() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Keeps the outline on `row` as it changes size (a section list folding open
+  // under it, say): the edges stay on the row frame by frame, as in the
+  // directory when a row's image strip opens. Mid-spring, it only moves the goal.
+  const fitTimer = useRef(0);
+  const follow = useCallback((row: HTMLElement) => {
+    const s = m.current;
+    const top = row.offsetTop;
+    const bottom = top + row.offsetHeight;
+    s.top.goal = top;
+    s.bottom.goal = bottom;
+    if (s.raf || (s.top.at === top && s.bottom.at === bottom)) return;
+    s.top.speed = s.bottom.speed = 0;
+    s.top.at = top;
+    s.bottom.at = bottom;
+    // Plain spacing while it grows, so dots are added at the seam rather than
+    // all of them sliding; evened out again once it stops.
+    outline.current?.querySelector("rect")?.removeAttribute("pathLength");
+    draw();
+    clearTimeout(fitTimer.current);
+    fitTimer.current = window.setTimeout(fitDots, 120);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const hide = useCallback(() => {
     if (outline.current) delete outline.current.dataset.active;
   }, []);
 
   const isShown = () => !!outline.current && "active" in outline.current.dataset;
 
-  useEffect(() => () => cancelAnimationFrame(m.current.raf), []);
+  useEffect(
+    () => () => {
+      // Zero it too: a stale id would read as "still springing" and the
+      // outline would stop following (StrictMode runs this mid-life in dev).
+      cancelAnimationFrame(m.current.raf);
+      m.current.raf = 0;
+      clearTimeout(fitTimer.current);
+    },
+    [],
+  );
 
-  return { outlineRef: outline, moveTo, hide, trackPointer, isShown };
+  return { outlineRef: outline, moveTo, follow, hide, trackPointer, isShown };
 }
 
 /** The ring itself. Place it as the last child of a position: relative list. */
