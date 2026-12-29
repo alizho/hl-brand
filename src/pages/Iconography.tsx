@@ -1,9 +1,31 @@
 import { Divider, Section } from "../components/Page";
 import { IconButton } from "../components/kit/IconButton";
-import { LogoPlayground } from "../components/kit/LogoPlayground";
 import { launches } from "../data/companies";
 
 const ICONS = ["archive", "news", "team", "x", "linkedin", "mail", "sound-on", "sound-off", "play", "video", "calendar", "globe", "cursor", "chat", "sparkle", "heart", "star", "arrow-up-right"];
+
+const SHAPES = [
+  ["videos", "Videos"],
+  ["sites", "Sites"],
+  ["design", "Design"],
+  ["events", "Events"],
+  ["marketing", "Marketing"],
+  ["burst", "Burst"],
+  ["burst-yellow", "Burst, yellow"],
+  ["burst-pink", "Burst, pink"],
+  ["sparkles", "Sparkles"],
+  ["sparkles-yellow", "Sparkles, yellow"],
+  ["sparkles-pink", "Sparkles, pink"],
+];
+
+const CURSORS = [
+  ["arrow", "Default"],
+  ["point", "Links"],
+  ["open", "Can be dragged"],
+  ["grab", "Dragging"],
+  ["prev", "Previous"],
+  ["next", "Next"],
+];
 
 const SHADOWS = [
   { kind: "Inner shadow", x: 7, y: -3, blur: 26, color: "#000000", alpha: 38 },
@@ -28,16 +50,72 @@ export function Iconography() {
         </div>
       </Section>
 
-      <Section title="On the site" notes={<p>The small set the website ships with: socials, sound, and the scroll arrow. Same treatment, drawn at 32px.</p>}>
+      <Section title="Menu" notes={<p>The site’s menu icons. Each has its own color: pink for launches, green for the blog, orange for about.</p>}>
+        <div className="icon-row">
+          {[
+            ["menu-launches", "Launches"],
+            ["menu-news", "Blog"],
+            ["menu-about", "About"],
+          ].map(([file, label]) => (
+            <div key={file} className="icon-cell">
+              <IconButton icon={`/brand/icons/${file}.svg`} label={label} size={64} />
+              <span className="caption">{label}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Buttons" notes={<p>The small blue set for links and controls. The outline swells round the glyph, so each one has its own shape.</p>}>
         <div className="icon-row">
           {[
             ["x", "X"],
             ["linkedin", "LinkedIn"],
             ["mail", "Email"],
+            ["heart", "Heart"],
+            ["sound-on", "Sound on"],
+            ["sound-off", "Sound off"],
             ["arrow-down", "Scroll"],
           ].map(([file, label]) => (
             <div key={file} className="icon-cell">
-              <IconButton icon={`/brand/icons/${file}.svg`} label={label} size={40} />
+              <IconButton icon={`/brand/icons/${file}.svg`} label={label} size={44} />
+              <span className="caption">{label}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        title="Shapes"
+        notes={<p>One for each kind of work, plus bursts and sparkles to scatter round a headline. Every shape comes glossy and as a halftone print; hover one to see its print.</p>}
+      >
+        <div className="icon-grid">
+          {SHAPES.map(([file, label]) => (
+            <div key={file} className="icon-cell">
+              <span className="shape">
+                <img src={`/brand/shapes/${file}.svg`} alt={label} loading="lazy" />
+                <img src={`/brand/shapes/halftone/${file}.svg`} alt="" loading="lazy" />
+              </span>
+              <span className="caption">{label}</span>
+            </div>
+          ))}
+        </div>
+        <div className="icon-grid shape-prints">
+          {["videos", "sites", "design", "events", "marketing"].map((file) => (
+            <div key={file} className="icon-cell">
+              <span className="shape">
+                <img src={`/brand/shapes/halftone/${file}.svg`} alt={`${file}, halftone print`} loading="lazy" />
+              </span>
+              <span className="caption">{file} print</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Cursors" notes={<p>The site’s own pointers, in the same blue and white. They’re live on this page too.</p>}>
+        <div className="icon-row">
+          {CURSORS.map(([file, label]) => (
+            <div key={file} className="icon-cell">
+              <img className="cursor-art" src={`/brand/cursors/${file}.svg`} alt="" loading="lazy" />
               <span className="caption">{label}</span>
             </div>
           ))}
@@ -74,14 +152,6 @@ export function Iconography() {
             </a>
           ))}
         </div>
-      </Section>
-
-      <Section
-        wide
-        title="Playground"
-        notes={<p>The client logos as they float on the landing page. Grab one and throw it, or sweep the cursor through them quickly to knock them about.</p>}
-      >
-        <LogoPlayground />
       </Section>
     </>
   );

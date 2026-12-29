@@ -1,0 +1,31 @@
+.deboss {
+  font-family: "Repro Mono", ui-monospace, monospace;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  background-color: var(--deboss);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0.067em 0.027em rgb(255 255 255 / 0.6);
+}
+
+/* A slight shadow underneath, a pale shade inside along the bottom, and the
+   white highlight from the top right. */
+.plate {
+  --shade: #d6dce0;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5.5px 13px 5.5px 5.5px;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow:
+    0 2px 4px -1px rgb(0 0 0 / 0.14),
+    inset -10.4px 11px 18.2px rgb(255 255 255 / 0.74),
+    inset 0 -1.4px 10px var(--shade),
+    inset 0 -2.6px 2.6px var(--shade);
+}

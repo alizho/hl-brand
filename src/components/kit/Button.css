@@ -1,6 +1,7 @@
 .hl-button {
   --button-fill: #00adff;
   --button-ink: #fff;
+  --button-shade: color-mix(in oklch, var(--button-fill), black 30%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -18,8 +19,8 @@
   white-space: nowrap;
   box-shadow:
     inset -0.395em 0.419em 0.693em rgb(255 255 255 / 0.74),
-    inset 0 0.099em 0.099em rgb(0 0 0 / 0.25),
-    inset 0 -0.052em 0.38em rgb(0 0 0 / 0.25);
+    inset 0 0.099em 0.099em var(--button-shade),
+    inset 0 -0.052em 0.38em var(--button-shade);
   /* Pressing is quick; letting go springs back. */
   transition: transform 340ms var(--ease-spring, ease-out), filter 160ms ease;
   -webkit-tap-highlight-color: transparent;
@@ -28,6 +29,13 @@
 .hl-button-white {
   --button-fill: #fff;
   --button-ink: #00afff;
+}
+
+/* The pills' shade: 10% darker and 80% more saturated than the fill. */
+@supports (color: oklch(from red l c h)) {
+  .hl-button {
+    --button-shade: oklch(from var(--button-fill) calc(l * 0.9) calc(c * 1.8) h);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

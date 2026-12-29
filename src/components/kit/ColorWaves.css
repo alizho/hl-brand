@@ -1,0 +1,12 @@
+/* The brand blue shows above the first band; the plain gradient stands in
+   without WebGL. */
+.color-waves {
+  overflow: hidden;
+  background: linear-gradient(to bottom, #00afff, #86e0ff 20%, #fff28a 45%, #ffa8ea 80%);
+}
+
+.color-waves canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

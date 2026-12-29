@@ -1,0 +1,239 @@
+/* Sized by whatever holds it. Everything drawn to scale with the frame is in
+   cqw; labels keep their size. */
+.media {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.media-frame {
+  position: relative;
+}
+
+.media-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  /* A drop-shadow, so it follows the video frame's cut corner. */
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.12));
+}
+
+.media-screen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.media-screen > :is(img, video, canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.media-tags {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.media .pill,
+.media .deboss {
+  font-size: clamp(11px, 4.4cqw, 15px);
+}
+
+/* ─── Video: 329 × 229, with a gray bezel left round the picture ────────── */
+
+.media-video .media-screen {
+  position: absolute;
+  left: calc(11.27 / 329 * 100%);
+  top: calc(10.07 / 229 * 100%);
+  width: calc(306 / 329 * 100%);
+  height: calc(173 / 229 * 100%);
+  border-radius: calc(11.4 / 329 * 100cqw);
+}
+
+.media-video .media-tags {
+  right: calc(16 / 329 * 100%);
+  top: calc(209 / 229 * 100%);
+  transform: translateY(-50%);
+}
+
+/* ─── Site: 293 × 217, the page fills the window exactly ────────────────── */
+
+.media-site .media-screen {
+  position: absolute;
+  left: calc(8.6475 / 293 * 100%);
+  top: calc(32.8477 / 217 * 100%);
+  width: calc(275.3225 / 293 * 100%);
+  height: calc(175.6773 / 217 * 100%);
+  border-radius: calc(22 / 293 * 100cqw) calc(22 / 293 * 100cqw) calc(12 / 293 * 100cqw) calc(12 / 293 * 100cqw);
+}
+
+.media-site .media-tags {
+  left: calc(11 / 293 * 100%);
+  top: calc(16.4 / 217 * 100%);
+  transform: translateY(-50%);
+}
+
+/* An inner shadow over the picture, so it reads as set into the frame. */
+.media-video .media-screen::after,
+.media-site .media-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1.5px 5px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+
+/* ─── Zine: pages on a gray board that shows past their sides and bottom ── */
+
+.media-zine .plate {
+  margin: 0 0 8px 2%;
+}
+
+.media-zine .media-frame {
+  padding: 0 2% 1.9%;
+}
+
+.media-zine .media-frame::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  aspect-ratio: 305.025 / 183.84;
+  border-radius: calc(7 / 305.025 * 100%) / calc(7 / 183.84 * 100%);
+  background: url("/brand/frames/zine.webp") center / 100% 100% no-repeat;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.12);
+}
+
+.media-zine .media-screen {
+  overflow: visible;
+  aspect-ratio: 11 / 7;
+  box-shadow: 0 2.5px 7px rgb(0 0 0 / 0.32);
+}
+
+/* The fold: both pages dip into the crease and catch light as they rise out. */
+.media-zine .media-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.5px), rgb(0 0 0 / 0.1) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(
+      to right,
+      transparent 32%,
+      rgb(255 255 255 / 0.04) 41%,
+      rgb(0 0 0 / 0.015) 45%,
+      rgb(0 0 0 / 0.05) 48.5%,
+      rgb(0 0 0 / 0.11) 50%,
+      rgb(0 0 0 / 0.055) 51.5%,
+      rgb(0 0 0 / 0.02) 55%,
+      rgb(255 255 255 / 0.05) 60%,
+      transparent 70%
+    );
+  pointer-events: none;
+}
+
+/* ─── Polaroid: an even border and a deeper chin ────────────────────────── */
+
+.media-polaroid .media-frame {
+  padding: 4cqw 4cqw 15cqw;
+  border-radius: calc(9 / 284 * 100cqw);
+  background: #fffefe;
+  box-shadow:
+    0 6px 16px rgb(0 0 0 / 0.12),
+    inset 0 0 calc(28 / 284 * 100cqw) rgb(0 0 0 / 0.08);
+}
+
+.media-polaroid .media-screen {
+  aspect-ratio: 263 / 169;
+  border-radius: 2.2cqw;
+}
+
+.media-polaroid .media-tags {
+  left: 4cqw;
+  bottom: 7.5cqw;
+  transform: translateY(50%);
+}
+
+/* ─── Merch: no box, no shadow, the whole thing shown ───────────────────── */
+
+.media-merch .plate {
+  margin-bottom: 8px;
+}
+
+.media-merch .media-screen {
+  overflow: visible;
+  aspect-ratio: 1;
+}
+
+.media-merch .media-screen > img {
+  object-fit: contain;
+}
+
+/* ─── Covers: the frame is sliced at its corners, so it fits any size ───── */
+
+.media-cover .media-frame,
+.media-thin .media-frame {
+  --ring: 8.65px;
+  --chin: 8.65px;
+  aspect-ratio: 16 / 10;
+  border-radius: 11px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.1);
+}
+
+.media-cover .media-frame {
+  --chin: 27.06px;
+}
+
+.media-cover .media-screen,
+.media-thin .media-screen {
+  position: absolute;
+  inset: calc(var(--ring) - 1.5px) calc(var(--ring) - 1.5px) calc(var(--chin) - 1.5px);
+  border-radius: 13px;
+}
+
+.media-cover .media-frame::after,
+.media-thin .media-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: solid transparent;
+  pointer-events: none;
+}
+
+.media-cover .media-frame::after {
+  border-width: 22px 22px 40px;
+  border-image: url("/brand/frames/cover.webp") 88 88 160 / 22px 22px 40px stretch;
+}
+
+.media-thin .media-frame::after {
+  border-width: 22px;
+  border-image: url("/brand/frames/thin.webp") 88 / 22px stretch;
+}
+
+.media-caption {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--ring) + 6px);
+  right: calc(var(--ring) + 6px);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  height: var(--chin);
+}
+
+.media-caption .deboss {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}

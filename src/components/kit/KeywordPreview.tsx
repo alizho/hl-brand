@@ -1,5 +1,4 @@
 import { Fragment, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { onHoverSfx } from "../../lib/sfx";
 import "./KeywordPreview.css";
 
 // The site's tagline: underlined keywords that each reveal an example image.
@@ -22,7 +21,6 @@ export function KeywordPreview({ before, keywords, after }: { before: string; ke
     setInstant(active === null);
     setPos({ x: box.left - base.left + box.width / 2, y: box.bottom - base.top, ratio: keywords[i].ratio ?? 0.62 });
     setActive(i);
-    if ("pointerType" in e) onHoverSfx(e);
   };
 
   return (

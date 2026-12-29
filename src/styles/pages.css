@@ -1,6 +1,6 @@
 /* ─── Shared bits ───────────────────────────────────────────────────────── */
 
-/* Sliders, as in Refraction Studio: a thin track filled in brand blue up to
+/* Sliders, a thin track filled in brand blue up to
    a plain white thumb. --p (the fill) is kept current by lib/rangeFill.ts. */
 input[type="range"] {
   --p: 50%;
@@ -384,12 +384,12 @@ figure {
 }
 
 .cx-dim line {
-  stroke: var(--blue-600);
+  stroke: var(--ink-body);
   stroke-width: 1.1;
 }
 
 .cx text {
-  fill: var(--blue-600);
+  fill: var(--ink-body);
   font-family: var(--font-mono);
   font-size: 15px;
   letter-spacing: 0.02em;
@@ -763,7 +763,7 @@ figure {
   padding: 10px 14px;
   border: 2px dotted var(--brand);
   border-radius: 12px;
-  background: #fff;
+  background: none;
   color: var(--ink);
   font: 400 16px var(--font-sans);
   letter-spacing: -0.02em;
@@ -818,9 +818,6 @@ figure {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  padding: 28px 30px;
-  border-radius: var(--radius-lg);
-  background: #fff;
 }
 
 .label-head {
@@ -831,18 +828,6 @@ figure {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.type-apps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.type-apps img {
-  width: 100%;
-  border-radius: var(--radius);
 }
 
 /* ─── Iconography ───────────────────────────────────────────────────────── */
@@ -859,14 +844,6 @@ figure {
   align-items: center;
   gap: 14px;
   padding: 24px 8px 16px;
-  border-radius: var(--radius-lg);
-  transition: background-color 160ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .icon-cell:hover {
-    background: #fff;
-  }
 }
 
 .icon-row {
@@ -877,6 +854,46 @@ figure {
 
 .icon-row .icon-cell {
   min-width: 112px;
+}
+
+/* A glossy shape, swapping to its halftone print on hover. */
+.shape {
+  position: relative;
+  display: block;
+  width: 84px;
+  height: 84px;
+}
+
+.shape img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 240ms ease-out;
+}
+
+.shape img + img {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shape:hover img:not(:only-child) {
+    opacity: 0;
+  }
+  .shape:hover img + img {
+    opacity: 1;
+  }
+}
+
+.shape-prints {
+  margin-top: 8px;
+}
+
+.cursor-art {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
 }
 
 .treatment-split {
@@ -958,42 +975,6 @@ figure {
   }
 }
 
-/* Logo playground (components/kit/LogoPlayground.tsx) */
-
-.playground {
-  position: relative;
-  height: clamp(380px, 52vw, 520px);
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--brand);
-  touch-action: pan-y;
-}
-
-.playground-logo {
-  position: absolute;
-  left: 0;
-  top: 0;
-  border-radius: 50%;
-  /* As on the landing page: the logos blend into the blue. */
-  mix-blend-mode: hard-light;
-  touch-action: none;
-  user-select: none;
-  will-change: transform;
-}
-
-.playground:not([data-ready]) .playground-logo {
-  visibility: hidden;
-}
-
-.playground-logo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 1.6px 1.6px rgb(0 0 0 / 0.25));
-  pointer-events: none;
-  -webkit-user-drag: none;
-}
-
 /* ─── Imagery ───────────────────────────────────────────────────────────── */
 
 .gradient-grid {
@@ -1027,24 +1008,39 @@ figure {
   color: var(--ink);
 }
 
-.cloud-pair {
+.cloud-live,
+.waves-live {
+  height: 260px;
+  border-radius: var(--radius-lg);
+}
+
+.waves-live {
+  margin-bottom: 10px;
+}
+
+.photo-scatter {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  padding: 20px 12px;
 }
 
-.cloud-pair figure {
+.photo-scatter > * {
+  width: 112%;
+  margin-left: -6%;
+}
+
+.sticker-row {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px 32px;
 }
 
-.cloud-pair img,
-.cloud-live {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: var(--radius);
+.sticker-row img {
+  width: auto;
+  max-width: 200px;
+  max-height: 96px;
 }
 
 .do-dont {
@@ -1119,10 +1115,7 @@ figure {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 18px;
-  border-radius: var(--radius-lg);
-  background: #fff;
-  box-shadow: 0 0 0 1px rgb(0 175 255 / 0.15);
+  padding: 6px 0;
 }
 
 .riso-controls fieldset {
@@ -1165,11 +1158,6 @@ figure {
 
 .riso-actions .hl-button {
   font-size: 12px;
-  box-shadow:
-    inset -0.395em 0.419em 0.693em rgb(255 255 255 / 0.74),
-    inset 0 0.099em 0.099em rgb(0 0 0 / 0.2),
-    inset 0 -0.052em 0.38em rgb(0 0 0 / 0.2),
-    0 0 0 1px rgb(0 175 255 / 0.3);
 }
 
 .compare {
@@ -1241,9 +1229,7 @@ figure {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 18px;
-  border: 2px dotted rgb(0 175 255 / 0.6);
-  border-radius: var(--radius-lg);
+  padding: 4px 12px 4px 0;
   color: var(--ink-body);
   font-size: 14px;
   line-height: 1.4;
@@ -1260,6 +1246,22 @@ figure {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--ink);
+}
+
+.deboss-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.deboss-sample {
+  display: grid;
+  place-items: center;
+  height: 110px;
+  margin-bottom: 8px;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 14px rgb(0 0 0 / 0.08);
 }
 
 .riso-swatches {
@@ -1310,88 +1312,6 @@ figure {
   font-weight: 500;
 }
 
-.easing-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.easing-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 18px;
-  border-radius: var(--radius-lg);
-  background: #fff;
-  box-shadow: 0 0 0 1px rgb(0 175 255 / 0.14);
-}
-
-.easing-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-.easing-name {
-  font-family: var(--font-mono);
-  font-size: 14px;
-}
-
-.curve {
-  width: 100%;
-  height: 120px;
-  overflow: visible;
-}
-
-.curve-axis {
-  stroke: var(--blue-200);
-  stroke-width: 1;
-  stroke-dasharray: 0 4;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.curve-path {
-  fill: none;
-  stroke: var(--brand);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.easing-track {
-  position: relative;
-  height: 30px;
-  padding: 0;
-  border: 2px dotted rgb(0 175 255 / 0.6);
-  border-radius: 999px;
-  background: none;
-}
-
-.easing-dot {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--brand);
-  box-shadow: inset -3px 3px 5px rgb(255 255 255 / 0.6), inset 0 -1px 3px rgb(0 0 0 / 0.2);
-}
-
-.easing-use {
-  color: var(--ink-body);
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.easing-code {
-  overflow-x: auto;
-  color: var(--ink-quiet);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
 .timing-table {
   width: 100%;
   border-collapse: collapse;
@@ -1418,8 +1338,7 @@ figure {
   color: var(--ink);
 }
 
-.timing-table td:nth-child(2),
-.timing-table td:nth-child(3) {
+.timing-table td:nth-child(2) {
   font-family: var(--font-mono);
   font-size: 12px;
   white-space: nowrap;
@@ -1432,7 +1351,13 @@ figure {
   margin-bottom: 12px;
 }
 
+.behavior-grid .demo {
+  display: flex;
+  flex-direction: column;
+}
+
 .behavior-grid .demo-stage {
+  flex: 1;
   min-height: 190px;
 }
 
@@ -1508,7 +1433,6 @@ figure {
 }
 
 .motion-directory {
-  width: min(100%, 640px);
   margin: 0 auto;
   padding: 6px 24px;
 }
@@ -1660,53 +1584,40 @@ html[data-grid] .main::before {
 
 /* ─── Components ────────────────────────────────────────────────────────── */
 
-.component-index {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.component-index-link {
-  padding: 8px 14px;
-  border: 2px dotted var(--brand);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: background-color 160ms ease, color 160ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .component-index-link:hover {
-    background: var(--brand);
-    color: #fff;
-  }
-}
-
 .section-body > .demo + .demo,
 .section-body > .demo + .code-block {
   margin-top: 12px;
 }
 
 .component-sky {
+  width: 100%;
   height: 340px;
   border-radius: var(--radius-lg);
 }
 
-.component-sky-inner {
+.loader-grid {
   display: grid;
-  place-items: center;
-  height: 340px;
-  padding-bottom: 70px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px 24px;
+  width: 100%;
 }
 
-.component-sky-title {
-  padding: 0 24px;
-  color: #fff;
-  font-size: clamp(28px, 3.6vw, 52px);
+.loader-item {
+  margin: 0;
   text-align: center;
-  text-shadow: 0 0 18px rgb(255 255 255 / 0.55), 0 3px 8px rgb(0 90 140 / 0.22);
+}
+
+.loader-stage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  height: 180px;
+  margin-bottom: 10px;
+  border-radius: 16px;
+}
+
+.loader-stage > div {
+  border-radius: inherit;
 }
 
 .component-tagline {
@@ -1717,7 +1628,6 @@ html[data-grid] .main::before {
   letter-spacing: -0.02em;
   line-height: 1.15;
   text-align: center;
-  text-shadow: 0 2.6px 6px rgb(0 0 0 / 0.2);
 }
 
 .dotted-sample {
@@ -1737,93 +1647,37 @@ html[data-grid] .main::before {
   color: #fff;
 }
 
-/* ─── Applications ──────────────────────────────────────────────────────── */
-
-.app-grid {
+.pill-kinds {
   display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 20px 12px;
+  margin: 0;
 }
 
-.app-shot {
+.pill-kinds dd {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 8px;
+  margin: 0;
 }
 
-.app-shot button {
-  display: block;
-  overflow: hidden;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius);
-  background: none;
-  box-shadow: 0 0 0 1px rgb(0 175 255 / 0.15);
-  transition: transform 200ms var(--ease-out);
+.media-item {
+  flex: 0 1 340px;
+  min-width: 0;
 }
 
-.app-shot img {
-  width: 100%;
+.media-item-wide {
+  flex-basis: 560px;
 }
 
-.app-shot button:active {
-  transform: scale(0.98);
+.media-item-small {
+  flex-basis: 220px;
 }
 
-.lightbox {
-  max-width: min(1200px, 92vw);
-  max-height: 92svh;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-lg);
-  background: var(--paper);
-  color: var(--ink);
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 200ms var(--ease-out),
-    transform 200ms var(--ease-out),
-    overlay 200ms allow-discrete,
-    display 200ms allow-discrete;
-}
-
-@starting-style {
-  .lightbox[open] {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-}
-
-.lightbox::backdrop {
-  background: rgb(0 108 157 / 0.35);
-  backdrop-filter: blur(6px);
-}
-
-.lightbox figure {
-  display: flex;
-  flex-direction: column;
-}
-
-.lightbox img {
-  max-height: calc(92svh - 52px);
-  object-fit: contain;
-}
-
-.lightbox figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-}
-
-.lightbox figcaption button {
-  padding: 4px 10px;
-  border: 2px dotted var(--brand);
-  border-radius: 999px;
-  background: none;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
+/* Room for the dotted outline, which reaches past the list's sides. */
+.component-directory {
+  padding: 4px 22px;
 }
 
 /* ─── Downloads ─────────────────────────────────────────────────────────── */
@@ -1858,25 +1712,21 @@ html[data-grid] .main::before {
   transform: scale(0.98);
 }
 
-/* The faint edge keeps paper previews from melting into the page; hovering rings the preview. */
-.file-preview,
-.file-card-full img,
-.font-card-sample {
-  box-shadow: 0 0 0 1px rgb(0 175 255 / 0.14);
-  transition: box-shadow 160ms ease;
-}
-
+/* Hovering underlines the name; the preview itself stays bare. */
 @media (hover: hover) and (pointer: fine) {
-  .file-card:hover .file-preview,
-  .file-card:hover img,
-  .font-card:hover .font-card-sample {
-    box-shadow: 0 0 0 2px var(--brand);
+  .file-card:hover .file-name,
+  .font-card:hover .file-name {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
   }
 }
 
 .file-preview {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
+  min-height: 0;
   aspect-ratio: 1.5;
   padding: 16px;
   border-radius: 12px;
@@ -1899,11 +1749,9 @@ html[data-grid] .main::before {
   background: linear-gradient(to bottom, #fff, var(--blue-200) 35%, var(--brand));
 }
 
-.file-preview-code {
-  background: var(--blue-700);
-  color: var(--blue-200);
-  font-family: var(--font-mono);
-  font-size: 12px;
+.file-preview-loader > .halftone-loader {
+  min-height: 0;
+  border-radius: 8px;
 }
 
 .file-card-full img {
@@ -1919,6 +1767,10 @@ html[data-grid] .main::before {
 
 .file-grid-banners .file-card-full img {
   aspect-ratio: 4 / 1;
+}
+
+.file-grid-x .file-card-full img {
+  aspect-ratio: 3 / 1;
 }
 
 .file-name {
@@ -1938,6 +1790,11 @@ html[data-grid] .main::before {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 12px;
+}
+
+/* File names, so no title case. */
+.token-downloads .file-name {
+  text-transform: none;
 }
 
 .font-card {
@@ -1982,14 +1839,11 @@ html[data-grid] .main::before {
   .usage-grid,
   .pairings,
   .gradient-grid,
-  .cloud-pair,
   .do-dont,
-  .easing-grid,
   .behavior-grid,
   .recipe,
   .tester-controls,
-  .treatment-split,
-  .type-apps {
+  .treatment-split {
     grid-template-columns: minmax(0, 1fr);
   }
   .app-grid {
@@ -2026,6 +1880,20 @@ html[data-grid] .main::before {
   .riso-swatches {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .component-directory {
+    padding: 0;
+  }
+  .deboss-grid,
+  .photo-scatter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pill-kinds {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .pill-kinds dd + dt {
+    margin-top: 12px;
+  }
   .shadow-spec {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
@@ -2041,10 +1909,4 @@ html[data-grid] .main::before {
 
 .file-preview-blue {
   background: var(--brand);
-}
-
-/* Imagery → link out to the Refraction Studio tool */
-.imagery-tool-link {
-  display: inline-block;
-  text-decoration: none;
 }

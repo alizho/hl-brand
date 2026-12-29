@@ -132,7 +132,7 @@
   line-height: 1.1;
   text-decoration: none;
   text-transform: uppercase;
-  color: var(--blue-500);
+  color: var(--ink-body);
   transition: color 160ms ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -260,15 +260,6 @@
   color: var(--ink-quiet);
 }
 
-/* ─── Sound toggle: fixed to the top right, as on hardlaunch.company ─────── */
-
-.site-sound {
-  position: fixed;
-  top: 18px;
-  right: 20px;
-  z-index: 45;
-}
-
 /* ─── The guide: every chapter in one scroll ────────────────────────────── */
 
 .chapter {
@@ -389,6 +380,8 @@
 
 .demo-tabs {
   display: flex;
+  overflow-x: auto; /* several files can run past a phone's width */
+  scrollbar-width: none;
   align-items: center;
   gap: 4px;
   margin-bottom: 10px;
@@ -399,11 +392,12 @@
 }
 
 .demo-tabs button {
+  flex: none;
   padding: 6px 10px;
   border: 0;
   border-radius: 999px;
   background: none;
-  color: var(--blue-500);
+  color: var(--ink-body);
   font-family: var(--font-mono);
   font-size: 11.5px;
   letter-spacing: 0.02em;
@@ -438,11 +432,6 @@
 
 .demo-paper {
   border: 2px dotted rgb(0 175 255 / 0.6);
-}
-
-.demo-white {
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(0 108 157 / 0.08), 0 0 0 1px rgb(0 175 255 / 0.12);
 }
 
 .demo-blue {
@@ -480,7 +469,7 @@
   margin: 0;
   overflow: auto;
   padding: 14px 16px 18px;
-  color: var(--blue-700);
+  color: var(--ink-body);
   font-family: var(--font-mono);
   font-size: 12.5px;
   letter-spacing: 0;
@@ -638,11 +627,6 @@
 
   .chapter:last-child {
     min-height: calc(100svh - 76px);
-  }
-
-  .site-sound {
-    top: 14px;
-    right: 96px;
   }
 
   .divider {

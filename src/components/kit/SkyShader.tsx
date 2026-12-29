@@ -94,7 +94,7 @@ void main() {
   gl_FragColor = vec4(alpha);
 }`;
 
-function compile(gl: WebGLRenderingContext, type: number, source: string) {
+export function compile(gl: WebGLRenderingContext, type: number, source: string) {
   const shader = gl.createShader(type);
   if (!shader) return null;
   gl.shaderSource(shader, source);

@@ -1,7 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { NAV, type NavItem } from "../data/nav";
 import { routeClick, usePath } from "../lib/router";
-import { playRowHover } from "../lib/sfx";
 import { DotOutline, useDotOutline } from "./kit/DotOutline";
 
 // The tabs down the left. The current page wears the directory's dotted
@@ -63,7 +62,6 @@ export function Sidebar() {
     if (e.pointerType !== "mouse") return;
     target.current = e.currentTarget;
     moveTo(e.currentTarget);
-    playRowHover();
   };
 
   const leave = (e: PointerEvent) => {

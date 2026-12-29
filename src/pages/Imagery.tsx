@@ -1,5 +1,6 @@
 import { Divider, Label, Section } from "../components/Page";
-import "../components/kit/Button.css";
+import { ColorWaves } from "../components/kit/ColorWaves";
+import { MediaFrame } from "../components/kit/MediaFrame";
 import { SkyShader } from "../components/kit/SkyShader";
 import { routeClick } from "../lib/router";
 
@@ -12,6 +13,22 @@ const GRADIENTS = [
   { name: "Haze", note: "Blue thinning to paper, a pink floor" },
 ];
 
+const PHOTOS = [
+  { file: "camp", alt: "Everyone at Camp Hard Launch in matching blue shirts", focus: "50% 100%", turn: -5 },
+  { file: "peace", alt: "Three friends holding up peace signs in front of a wall of photos", focus: "50% 100%", turn: 3 },
+  { file: "field", alt: "Four people with cameras in a field of dry grass", focus: "50% 75%", turn: -2 },
+  { file: "pool", alt: "Three friends by a pool, under tall trees", focus: "50% 62%", turn: 5 },
+];
+
+const STICKERS = [
+  ["hearts.svg", "Hearts"],
+  ["i-heart-hl.svg", "I heart HL"],
+  ["katakana.svg", "Hard Launch in katakana"],
+  ["script.svg", "HL script"],
+  ["bubble.svg", "Less-than-three bubble"],
+  ["rooting.webp", "We’re rooting for you"],
+];
+
 const DO = [
   "Soft, airbrushed skies: blue fading to white",
   "A visible halftone: you should see the dots",
@@ -20,7 +37,7 @@ const DO = [
 ];
 const DONT = [
   "Stock photography or dark, moody scenes",
-  "Hard drop shadows or flat vector clip art",
+  "Hard drop shadows",
   "Muddy gradients that pass through grey",
   "Filling every corner: leave room to breathe",
 ];
@@ -55,31 +72,33 @@ export function Imagery() {
         </div>
       </Section>
 
-      <Section title="Cloud shader" notes={<p>On screen the sky is alive: the same clouds drawn in WebGL, drifting slowly. Left is the deck render, right is the live shader.</p>}>
-        <div className="cloud-pair">
-          <figure>
-            <img src="/brand/gradients/cloud-shader.png" alt="Cloud shader render from the deck" />
-            <Label>Deck render</Label>
-          </figure>
-          <figure>
-            <SkyShader top={0.35} className="cloud-live" />
-            <Label>Live</Label>
-          </figure>
+      <Section title="Cloud shader" notes={<p>On screen the sky is alive: the same clouds drawn in WebGL, drifting slowly.</p>}>
+        <SkyShader top={0.35} className="cloud-live" />
+      </Section>
+
+      <Section title="Color waves" notes={<p>Light blue, yellow and pink across the top of the blog and about pages. Three soft bands on the clouds’ halftone screen, always in that order.</p>}>
+        <ColorWaves className="waves-live" />
+        <Label>#86E0FF · #FFF28A · #FFA8EA</Label>
+      </Section>
+
+      <Section title="Photos" notes={<p>Real people from our own events, printed as polaroids. Turn each one a few degrees and let them overlap. A blank chin is fine; client work gets a label.</p>}>
+        <div className="photo-scatter">
+          {PHOTOS.map((p) => (
+            <div key={p.file} style={{ rotate: `${p.turn}deg` }}>
+              <MediaFrame kind="polaroid">
+                <img src={`/brand/photos/${p.file}.webp`} alt={p.alt} style={{ objectPosition: p.focus }} loading="lazy" />
+              </MediaFrame>
+            </div>
+          ))}
         </div>
       </Section>
 
-      <Section
-        title="Light bursts"
-        notes={
-          <p>
-            Refraction Studio makes sun flares and prism bursts in the brand colors, with the same risograph print over the
-            top. Export PNGs up to 4096px.
-          </p>
-        }
-      >
-        <a href="/refraction" className="hl-button hl-button-solid imagery-tool-link">
-          Open Refraction Studio
-        </a>
+      <Section title="Stickers" notes={<p>Stuck on top of polaroids and in margins. One or two at a time, turned a little. All are in Downloads.</p>}>
+        <div className="sticker-row">
+          {STICKERS.map(([file, label]) => (
+            <img key={file} src={`/brand/stickers/${file}`} alt={label} loading="lazy" />
+          ))}
+        </div>
       </Section>
 
       <Section title="Direction" notes={<p>What makes an image feel like Hard Launch.</p>}>

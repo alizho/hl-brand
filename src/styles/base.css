@@ -50,11 +50,11 @@
   --yellow-400: #e6ff83;
   --teal-400: #98ffc4;
 
-  /* Text. Brand blue for anything large; long reading copy steps down to
-     blue/600 so it clears 4.5:1 on paper. */
+  /* Text. Brand blue for anything large; reading copy is a warm dark gray,
+     with a lighter step for captions. Both clear 4.5:1 on paper. */
   --ink: var(--brand);
-  --ink-body: var(--blue-600);
-  --ink-quiet: #4e9cc2;
+  --ink-body: #4a4540;
+  --ink-quiet: #78716a;
 
   --font-display: "Hardlaunch", "Allo", system-ui, sans-serif;
   --font-sans: "Allo", system-ui, sans-serif;
@@ -176,11 +176,6 @@ input[type="checkbox"],
 summary {
   cursor: url("/cursors/point.png") 16 3, pointer;
   cursor: -webkit-image-set(url("/cursors/point.png") 1x, url("/cursors/point@2x.png") 2x) 16 3, pointer;
-}
-
-.playground-logo {
-  cursor: url("/cursors/open.png") 20 24, grab;
-  cursor: -webkit-image-set(url("/cursors/open.png") 1x, url("/cursors/open@2x.png") 2x) 20 24, grab;
 }
 
 html.is-grabbing,

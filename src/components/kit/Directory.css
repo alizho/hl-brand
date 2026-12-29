@@ -1,4 +1,9 @@
+.directory-box {
+  container-type: inline-size;
+}
+
 .directory {
+  --indent: 48px; /* a slot for the logo; everything else lines up after it */
   position: relative;
   margin: 0;
   padding: 0;
@@ -7,22 +12,33 @@
   overflow-anchor: none;
 }
 
-/* The vertical padding fills the gaps between rows, so the click area is continuous. */
+/* Name, type, founder, first backer, launch month. The vertical padding fills
+   the gaps between rows, so the click area is continuous. */
 .directory-head {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 2.1fr 1.7fr 2fr 2.1fr 1fr;
   align-items: center;
-  justify-content: space-between;
-  min-height: 52px;
-  padding: 14px 0 14px 54px;
-  color: inherit;
-  font-size: 14px;
+  column-gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 0 14px var(--indent);
+  border: 0;
+  background: none;
+  color: #a3a3a3;
+  font: inherit;
+  font-size: 13px;
   letter-spacing: -0.01em;
-  line-height: 1;
-  text-decoration: none;
+  line-height: 1.1;
+  text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
+}
+
+.directory-head > span:not(.directory-logo) {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .directory-head:focus-visible {
@@ -47,4 +63,215 @@
 
 .directory-date {
   color: var(--brand, #00afff);
+  text-align: right;
+}
+
+/* An open row is blue all the way across. */
+.directory-row[data-open] .directory-head {
+  color: var(--brand, #00afff);
+}
+
+/* ─── What a row opens to ───────────────────────────────────────────────── */
+
+.directory-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms var(--ease-out);
+}
+
+.directory-row[data-open] .directory-fold {
+  grid-template-rows: 1fr;
+}
+
+.directory-fold-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.directory-row[data-open] .directory-fold-inner {
+  opacity: 1;
+  transition: opacity 360ms ease 80ms;
+}
+
+/* The first image starts under the row's name, and the strip fades out at
+   whichever ends have more to scroll to. */
+.directory-strip {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding: 10px 0 20px var(--indent);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 var(--edge-left, 0px), #000 calc(100% - var(--edge-right, 0px)), transparent);
+}
+
+.directory-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.directory-tile {
+  flex: none;
+  height: 260px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 19px;
+  background: #d9d9d9;
+}
+
+.directory-tile:focus-visible {
+  outline: 2px solid var(--brand, #00afff);
+  outline-offset: 3px;
+}
+
+/* A clicked image takes the strip's place, with a way back beside it. */
+.directory-zoom {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(110px, 1fr);
+  align-items: start;
+  gap: 28px;
+  margin: 0;
+  padding: 10px 0 24px var(--indent);
+  animation: directory-zoom 420ms var(--ease-out);
+}
+
+.directory-zoomed {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  border-radius: 19px;
+  background: #d9d9d9;
+}
+
+.directory-zoom figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--brand, #00afff);
+  font-family: "Allo", system-ui, sans-serif;
+  font-size: 13.2px;
+}
+
+.directory-zoom button {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+@keyframes directory-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.directory-about {
+  display: grid;
+  grid-template-columns: 3.8fr 2.1fr 1.7fr 1.5fr;
+  gap: 16px;
+  padding: 0 0 24px var(--indent);
+  color: var(--brand, #00afff);
+  font-family: "Allo", system-ui, sans-serif;
+  font-size: 13.2px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.directory-about p {
+  margin: 0;
+}
+
+.directory-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.directory-column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.directory-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.directory-out:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.directory-out svg {
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ─── Narrower: the backer goes first, then the type and founder ────────── */
+
+@container (max-width: 760px) {
+  .directory-head {
+    grid-template-columns: 2.1fr 1.7fr 2fr 1fr;
+  }
+  .directory-backer {
+    display: none;
+  }
+  .directory-about {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .directory-about p {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 560px) {
+  .directory-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .directory-type,
+  .directory-founder {
+    display: none;
+  }
+  .directory-tile {
+    height: 200px;
+  }
+  .directory-strip,
+  .directory-zoom,
+  .directory-about {
+    padding-left: 0;
+  }
+  .directory-zoom {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .directory-about {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .directory-fold,
+  .directory-fold-inner,
+  .directory-row[data-open] .directory-fold-inner {
+    transition: none;
+  }
+  .directory-zoom {
+    animation: none;
+  }
 }

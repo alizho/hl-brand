@@ -1,5 +1,4 @@
 import type { ButtonHTMLAttributes } from "react";
-import { onHoverOffSfx, onHoverSfx } from "../../lib/sfx";
 import "./Button.css";
 
 // The interactive pill ("ALL LAUNCHES" in the deck): solid brand blue, white
@@ -13,8 +12,6 @@ export function Button({
     <button
       type="button"
       className={`hl-button hl-button-${variant}${className ? ` ${className}` : ""}`}
-      onPointerEnter={onHoverSfx}
-      onPointerLeave={onHoverOffSfx}
       {...props}
     />
   );

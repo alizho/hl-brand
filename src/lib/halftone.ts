@@ -45,29 +45,29 @@ export type Motion = {
 };
 
 export const HALFTONE_DEFAULTS: HalftoneSettings = {
-  scale: 0.72,
+  scale: 0.44,
   x: 0,
   y: 0,
   fit: "contain",
   source: "shape",
-  blur: 2,
-  gamma: 1,
+  blur: 0,
+  gamma: 1.95,
   contrast: 1,
-  cell: 16,
-  dotSize: 1.1,
+  cell: 14,
+  dotSize: 0.75,
   angle: 0,
-  clampMin: 0.12,
+  clampMin: 0.77,
   clampMax: 1,
   color: "#ffffff",
-  softness: 0,
+  softness: 0.1,
 };
 
 export const MOTION_DEFAULTS: Motion = {
   duration: 2.4,
-  pop: 0.32,
-  overshoot: 0.45,
+  pop: 0,
+  overshoot: 0,
   edgeNoise: 0.35,
-  fps: 0,
+  fps: 12,
   syncSky: true,
 };
 
@@ -278,12 +278,15 @@ export type Clouds = {
   feather: number; // 0 is the site's edge; 1 is very soft
 };
 
+// The size of the site's own puffs: what the Puff size slider calls 100%.
+export const SITE_PUFFS = 2.2;
+
 export const CLOUDS_DEFAULTS: Clouds = {
   mode: "horizon",
-  top: 0.5,
-  density: { horizon: 0, scattered: 0.5 },
+  top: 0.42,
+  density: { horizon: 0.7, scattered: 0.5 },
   opacity: 0.6,
-  size: 2.2,
+  size: 1 / 0.29,
   feather: 0,
 };
 

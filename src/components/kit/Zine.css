@@ -1,0 +1,169 @@
+/* A page rises past the frame's edge as it turns, so nothing here clips it.
+   Contained, or each strip of a page can sit half a pixel above the last. */
+.media-screen:has(> .zine) {
+  contain: size;
+}
+
+.zine {
+  position: absolute;
+  inset: 0;
+  perspective: 560cqw;
+}
+
+.zine-book,
+.zine-leaf,
+.zine-strip {
+  transform-style: preserve-3d;
+}
+
+.zine-book {
+  position: absolute;
+  inset: 0;
+}
+
+.zine-cover,
+.zine-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+}
+
+.zine-cover[data-side="left"] {
+  left: 0;
+  transform: translateZ(-0.2px);
+}
+
+.zine-leaf {
+  transform-origin: left center;
+}
+
+/* Pages under the open ones are hidden once the turn is over, or their edges
+   show through. */
+.zine-cover[data-covered="true"],
+.zine-leaf[data-covered="true"] {
+  visibility: hidden;
+}
+
+.zine-book[data-turning="true"] .zine-cover {
+  transition: visibility 560ms;
+}
+
+.zine-book[data-turning="true"] .zine-leaf {
+  transition:
+    transform 560ms cubic-bezier(0.645, 0.045, 0.355, 1),
+    visibility 560ms;
+}
+
+/* Each strip starts where the one before it ends. */
+.zine-strip {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+}
+
+.zine-strip[data-first="true"] {
+  left: 0;
+  width: calc(100% / 6); /* STRIPS in Zine.tsx */
+}
+
+/* The gap between the two is the bend. */
+.zine-book[data-turning="true"] .zine-strip {
+  transition:
+    transform 560ms cubic-bezier(0.3, 0, 0.3, 1),
+    rotate 560ms cubic-bezier(0.7, 0, 0.5, 1);
+}
+
+.zine-page {
+  position: absolute;
+  inset: 0;
+  background: #f4f4f4;
+  backface-visibility: hidden;
+}
+
+/* A strip runs a hair under the next one out, so no seam shows between them. */
+.zine-page[data-side="left"] {
+  clip-path: inset(0 0 0 -0.5px);
+}
+
+.zine-page[data-side="right"] {
+  clip-path: inset(0 -0.5px 0 0);
+}
+
+.zine-page[data-edge="true"] {
+  clip-path: inset(0);
+}
+
+/* A leaf's back. */
+.zine-leaf .zine-page[data-side="left"] {
+  transform: rotateY(180deg);
+}
+
+.zine-page img {
+  position: absolute;
+  top: 0;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.zine-page::after {
+  content: "";
+  position: absolute;
+  inset: 0 -0.5px;
+  background: #000;
+  opacity: 0.28;
+}
+
+.zine-page[data-lit="true"]::after {
+  opacity: 0;
+}
+
+.zine-book[data-turning="true"] .zine-page::after {
+  transition: opacity 560ms cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zine-book[data-turning="true"] .zine-cover,
+  .zine-book[data-turning="true"] .zine-leaf,
+  .zine-book[data-turning="true"] .zine-strip,
+  .zine-book[data-turning="true"] .zine-page::after {
+    transition: none;
+  }
+}
+
+/* The left and right halves turn the pages, with the arrow cursors over them. */
+.zine-turn {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.zine-turn[data-dir="prev"] {
+  left: 0;
+  cursor: url("/brand/cursors/prev.svg") 14 19, w-resize;
+}
+
+.zine-turn[data-dir="next"] {
+  right: 0;
+  cursor: url("/brand/cursors/next.svg") 14 19, e-resize;
+}
+
+.zine-turn:disabled {
+  cursor: auto;
+}
+
+.zine-turn:focus-visible {
+  outline: 2px solid var(--brand, #00afff);
+  outline-offset: 2px;
+}

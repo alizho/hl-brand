@@ -16,7 +16,6 @@ export const NAV: NavItem[] = [
   { path: "/motion", label: "Motion", group: "Craft" },
   { path: "/layout", label: "Layout", group: "Craft" },
   { path: "/components", label: "Components", group: "Build" },
-  { path: "/applications", label: "Applications", group: "Build" },
   {
     path: "/downloads",
     label: "Downloads",
@@ -24,8 +23,14 @@ export const NAV: NavItem[] = [
     sections: [
       { id: "downloads-logos", label: "Logos" },
       { id: "downloads-icons", label: "Icons" },
+      { id: "downloads-shapes", label: "Shapes" },
+      { id: "downloads-stickers", label: "Stickers" },
+      { id: "downloads-frames", label: "Frames" },
+      { id: "downloads-cursors", label: "Cursors" },
+      { id: "downloads-loaders", label: "Loaders" },
       { id: "downloads-gradients", label: "Gradients" },
-      { id: "downloads-banners", label: "Banners" },
+      { id: "downloads-x-banners", label: "X banners" },
+      { id: "downloads-banners", label: "LinkedIn banners" },
       { id: "downloads-fonts", label: "Fonts" },
       { id: "downloads-tokens", label: "Tokens" },
     ],
@@ -33,5 +38,4 @@ export const NAV: NavItem[] = [
   { path: "/launch-reel", label: "Launch Reel", group: "Tools" },
   { path: "/halftone", label: "Halftone", group: "Tools" },
   { path: "/mailer", label: "Mailer Box", group: "Tools" },
-  { path: "/refraction", label: "Refraction Studio", group: "Tools" },
 ];

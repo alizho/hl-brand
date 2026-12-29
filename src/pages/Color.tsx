@@ -14,7 +14,7 @@ const contrast = (a: string, b: string) => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 };
-const inkFor = (hex: string) => (luminance(hex) > 0.45 ? "#006C9D" : "#FFFFFF");
+const inkFor = (hex: string) => (luminance(hex) > 0.45 ? "#4A4540" : "#FFFFFF");
 
 function useCopy() {
   const [copied, setCopied] = useState<string | null>(null);
@@ -117,13 +117,13 @@ export function Color() {
 
       <Section
         title="Pairings"
-        notes={<p>Blue on white, white on blue. Brand blue is for anything big. For paragraphs on paper, step down to blue/600.</p>}
+        notes={<p>Blue on white, white on blue. Brand blue is for anything big. For paragraphs on paper, use the warm dark gray.</p>}
       >
         <div className="pairings">
           {[
             { bg: "#FFFFFF", fg: "#00AFFF", name: "Blue on white", use: "Display, titles, labels, outlines" },
             { bg: "#00AFFF", fg: "#FFFFFF", name: "White on blue", use: "Display, titles, labels, buttons" },
-            { bg: "#FAFFF6", fg: "#006C9D", name: "Blue/600 on paper", use: "Body copy, long reading" },
+            { bg: "#FAFFF6", fg: "#4A4540", name: "Warm gray on paper", use: "Body copy, long reading" },
             { bg: "#044461", fg: "#ABE5FF", name: "Sky on blue/700", use: "Rare: dark moments, code" },
           ].map((p) => {
             const ratio = contrast(p.bg, p.fg);

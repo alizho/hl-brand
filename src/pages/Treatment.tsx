@@ -2,6 +2,7 @@ import { useRef, useState, type PointerEvent } from "react";
 import { CodeBlock, CopyButton } from "../components/CodeBlock";
 import { Divider, Label, Section } from "../components/Page";
 import { Button } from "../components/kit/Button";
+import { Deboss } from "../components/kit/Plate";
 import { SkyShader } from "../components/kit/SkyShader";
 import { RISO_DEFAULTS, RISO_SLIDERS, setRiso, useRiso } from "../lib/riso";
 
@@ -10,6 +11,14 @@ const STEPS = [
   { n: "02", title: "Screen", body: "The haze becomes a halftone: blue dots on a grid turned 27°, shrinking to nothing as the sky turns white." },
   { n: "03", title: "Paper", body: "A layer of white specks at 6% sits over the sky, like ink that didn’t quite take." },
   { n: "04", title: "Type stays clean", body: "Text is never screened or grained. Logos and icons sit above the sky, untouched by default." },
+];
+
+// The surfaces that carry debossed words, and the shade each one is pressed in.
+const DEBOSSED = [
+  { surface: "Plate, polaroid", word: "2026", fill: "#fffefe", ink: "#a8a8a8" },
+  { surface: "Video chin", word: "2026", fill: "#ebebeb", ink: "#a3a3a3" },
+  { surface: "Site bar", word: "2026", fill: "#a6e2ff", ink: "#0089c8" },
+  { surface: "Menu pill", word: "Launches", fill: "#f7fcff", ink: "#00aeff" },
 ];
 
 export function Treatment() {
@@ -82,6 +91,40 @@ export function Treatment() {
   grainSize: 0.9,   // size of one speck, in CSS px
   assetGrain: 0,    // specks cut out of logos and icons
 };`}
+        />
+      </Section>
+
+      <Section
+        title="Deboss"
+        notes={
+          <p>
+            Small mono words pressed into plastic and paper. Fill the letters with a darker shade of the surface, then lay a soft white highlight just below
+            them. Never on photos or the sky.
+          </p>
+        }
+      >
+        <div className="deboss-grid">
+          {DEBOSSED.map((d) => (
+            <figure key={d.surface}>
+              <div className="deboss-sample" style={{ background: d.fill }}>
+                <Deboss color={d.ink} size={30}>
+                  {d.word}
+                </Deboss>
+              </div>
+              <figcaption className="caption">
+                {d.surface} · {d.ink}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <CodeBlock
+          title="CSS"
+          code={`.deboss {
+  color: transparent;
+  background-color: #a8a8a8; /* a darker shade of the surface */
+  background-clip: text;
+  text-shadow: 0 0.067em 0.027em rgb(255 255 255 / 0.6);
+}`}
         />
       </Section>
 

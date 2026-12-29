@@ -1,11 +1,9 @@
 import { useEffect, useLayoutEffect, type ComponentType } from "react";
 import { PageFooter } from "./components/Page";
 import { Sidebar } from "./components/Sidebar";
-import { SoundToggle } from "./components/kit/SoundToggle";
 import { NAV } from "./data/nav";
 import { useReveal } from "./lib/reveal";
 import { CHAPTERS, inGuide, scrollToChapter, usePath } from "./lib/router";
-import { Applications } from "./pages/Applications";
 import { Color } from "./pages/Color";
 import { Components } from "./pages/Components";
 import { Downloads } from "./pages/Downloads";
@@ -18,7 +16,6 @@ import { Logo } from "./pages/Logo";
 import { Mailer } from "./pages/Mailer";
 import { Motion } from "./pages/Motion";
 import { Overview } from "./pages/Overview";
-import { Refraction } from "./pages/Refraction";
 import { Treatment } from "./pages/Treatment";
 import { Typography } from "./pages/Typography";
 
@@ -33,12 +30,10 @@ const PAGES: Record<string, ComponentType> = {
   "/motion": Motion,
   "/layout": Layout,
   "/components": Components,
-  "/applications": Applications,
   "/downloads": Downloads,
   "/launch-reel": LaunchReel,
   "/halftone": Halftone,
   "/mailer": Mailer,
-  "/refraction": Refraction,
 };
 
 export function App() {
@@ -53,9 +48,6 @@ export function App() {
   return (
     <div className="shell">
       <Sidebar />
-      <div className="site-sound">
-        <SoundToggle size={32} />
-      </div>
       {guide ? <Guide /> : <Tool path={path} />}
     </div>
   );

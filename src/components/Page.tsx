@@ -53,7 +53,7 @@ export function Demo({
 }: {
   children: ReactNode;
   code?: { title: string; code: string }[];
-  tone?: "paper" | "white" | "blue" | "sky" | "none";
+  tone?: "paper" | "plain" | "blue" | "sky" | "none";
   height?: number;
   label?: string;
   center?: boolean;

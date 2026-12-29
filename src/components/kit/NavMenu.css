@@ -1,0 +1,79 @@
+.nav-menu {
+  --row: 53px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 230px;
+}
+
+.nav-menu-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  padding: 0 18px 0 24px;
+  border: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-menu-item img {
+  display: block;
+  width: 32px;
+}
+
+.nav-menu-item:focus-visible {
+  outline: 2px solid var(--brand, #00afff);
+  outline-offset: -6px;
+  border-radius: 18px;
+}
+
+.nav-menu-pill {
+  position: absolute;
+  left: 15px;
+  top: calc((var(--row) - 44px) / 2);
+  height: 44px;
+  border-radius: 15.6px;
+  background: #f7fcff;
+  box-shadow:
+    inset -8.35px 8.87px 14.67px rgb(255 255 255 / 0.74),
+    inset 0 2.09px 2.09px rgb(0 0 0 / 0.25),
+    inset 0 -1.1px 8.04px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+  transition: transform 260ms var(--ease-out), width 260ms var(--ease-out);
+}
+
+/* Debossed into the pill in brand blue. */
+.nav-menu-label {
+  margin-left: 25px;
+  font-family: "Repro Mono", ui-monospace, monospace;
+  font-size: 17.5px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  background-color: var(--brand, #00afff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 1px 0.4px rgb(255 255 255 / 0.6);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 100ms ease-out, transform 0s linear 100ms;
+}
+
+.nav-menu-item[data-on] .nav-menu-label {
+  opacity: 1;
+  transform: none;
+  transition: opacity 180ms ease-out 40ms, transform 240ms var(--ease-out) 40ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-menu-pill,
+  .nav-menu-label,
+  .nav-menu-item[data-on] .nav-menu-label {
+    transition: none;
+  }
+}

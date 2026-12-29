@@ -1,8 +1,7 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, PointerEvent } from "react";
-import { onHoverOffSfx, onHoverSfx } from "../../lib/sfx";
 import "./IconButton.css";
 
-// The 3D icon buttons from the site (socials, sound, scroll arrow). On hover the
+// The 3D icon buttons from the site (socials, scroll arrow). On hover the
 // icon drifts toward the cursor and tilts to face it; on leave it springs back.
 // Ported from hard-launch/src/components/Socials.tsx.
 const SHIFT = 5; // most it moves, in px
@@ -28,7 +27,6 @@ export function track(e: PointerEvent<HTMLElement>) {
 }
 
 export function settle(e: PointerEvent<HTMLElement>) {
-  onHoverOffSfx(e);
   const el = e.currentTarget;
   delete el.dataset.tracking;
   for (const prop of ["--tx", "--ty", "--rx", "--ry"]) el.style.removeProperty(prop);
@@ -47,7 +45,6 @@ export function IconButton({
     className: "icon-button",
     "aria-label": label,
     style: { "--size": `${size}px` } as CSSProperties,
-    onPointerEnter: onHoverSfx,
     onPointerMove: track,
     onPointerLeave: settle,
   };

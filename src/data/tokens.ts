@@ -36,16 +36,6 @@ export const mainPalette = [
   { name: "Lime", token: "yellow/400", hex: "#E6FF83", role: "Accent. Riso overprint, stickers" },
 ];
 
-// The motion the site is built on (hard-launch/src/styles.css + lib/).
-export const easings = {
-  "ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
-  "ease-shine": "cubic-bezier(0.65, 0, 0.2, 1)",
-  "ease-spring":
-    "linear(0, 0.18 5%, 0.56 12%, 0.92 20%, 1.12 28%, 1.16 33%, 1.13 40%, 1.03 52%, 0.98 62%, 0.99 78%, 1)",
-  "ease-pop":
-    "linear(0, 0.22 6%, 0.6 14%, 0.9 23%, 1.03 31%, 1.05 36%, 1.035 45%, 1.005 60%, 0.998 75%, 1)",
-};
-
 export const fonts = {
   display: '"Hardlaunch", "Allo", system-ui, sans-serif',
   sans: '"Allo", system-ui, sans-serif',
@@ -64,8 +54,6 @@ export function tokensCss() {
   scales.gray.slice(2).forEach((hex, i) => lines.push(`  --hl-gray-${(i + 1) * 100}: ${hex};`));
   lines.push("  /* Type */");
   for (const [k, v] of Object.entries(fonts)) lines.push(`  --hl-font-${k}: ${v};`);
-  lines.push("  /* Motion */");
-  for (const [k, v] of Object.entries(easings)) lines.push(`  --hl-${k}: ${v};`);
   lines.push("}");
   return lines.join("\n") + "\n";
 }
@@ -77,5 +65,5 @@ export function tokensJson() {
       Object.fromEntries(steps.map((hex, i) => [stepNames(name as ScaleName)[i].split("/")[1], hex])),
     ]),
   );
-  return JSON.stringify({ base, scales: scaleObj, fonts, easings }, null, 2) + "\n";
+  return JSON.stringify({ base, scales: scaleObj, fonts }, null, 2) + "\n";
 }

@@ -1,0 +1,8 @@
+/* Give its box a size; the canvas takes all of it. */
+.halftone-loader {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit; /* the dot wave rounds its own corners to match */
+  color: var(--brand); /* the dots */
+}

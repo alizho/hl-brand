@@ -1,6 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { shineLogo } from "../../lib/shine";
-import { onHoverOffSfx, onHoverSfx } from "../../lib/sfx";
 import "./ShineLogo.css";
 
 // The 3D wordmark with the holographic light that crosses it on click (and
@@ -35,8 +34,6 @@ export function ShineLogo({
       aria-label={`${label}. Click to replay the shine`}
       style={{ width, aspectRatio: String(ratio), "--logo-src": `url("${src}")` } as CSSProperties}
       onClick={() => ref.current && shineLogo(0, ref.current)}
-      onPointerEnter={onHoverSfx}
-      onPointerLeave={onHoverOffSfx}
     >
       <img src={src} alt="" draggable={false} />
       <span className="logo-shine" aria-hidden="true">

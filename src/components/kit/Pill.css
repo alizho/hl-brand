@@ -1,14 +1,17 @@
-/* Sizes are the deck's pill (39px type, 20px radius at 1920) scaled down.
-   Every measurement is in em, so the gloss scales with the type. */
+/* Every measurement is in em, so the gloss scales with the type. */
 .pill {
-  --pill-fill: #82d7ff;
+  --pill: #82d7ff;
   --pill-ink: #0089c8;
+  /* A darker, richer shade of the fill. Browsers without relative colors get a
+     plain darker mix. */
+  --pill-shade: color-mix(in oklch, var(--pill), black 30%);
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  padding: 0.366em 0.523em;
-  border-radius: 0.523em;
-  background: var(--pill-fill);
+  padding: 0.367em 0.533em;
+  border-radius: 0.533em;
+  background: var(--pill);
   color: var(--pill-ink);
   font-family: "Repro Mono", ui-monospace, monospace;
   font-size: 16px;
@@ -16,16 +19,45 @@
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  /* Gloss: a soft white highlight from the top right, a crisp dark lip along
-     the top, and a faint shade pooling at the bottom. */
+  /* Gloss: a soft white highlight from the top right, a crisp lip along the
+     top, and shade pooling at the bottom. */
   box-shadow:
-    inset -0.395em 0.419em 0.693em rgb(255 255 255 / 0.74),
-    inset 0 0.099em 0.099em rgb(0 0 0 / 0.25),
-    inset 0 -0.052em 0.38em rgb(0 0 0 / 0.25);
+    inset -0.498em 0.529em 0.874em rgb(255 255 255 / 0.74),
+    inset 0 0.124em 0.124em var(--pill-shade),
+    inset 0 -0.066em 0.479em var(--pill-shade);
 }
 
-.pill-sm {
-  font-size: 11px;
+/* Pressed in: darker along the top and bottom, as if set into its frame. */
+.pill-pressed {
+  --pill-shade: color-mix(in oklch, var(--pill), var(--pill-ink) 45%);
+  height: 1.72em;
+  padding: 0 0.573em;
+  border-radius: 0.527em;
+  box-shadow:
+    inset -0.548em 0.583em 0.963em rgb(255 255 255 / 0.74),
+    inset 0 0.069em 0.137em var(--pill-shade),
+    inset 0 0.137em 0.137em var(--pill-shade),
+    inset 0 -0.343em 0.527em var(--pill-shade);
+}
+
+.pill-label {
+  padding: 0.424em 0.678em;
+  border-radius: 0.678em;
+}
+
+@supports (color: oklch(from red l c h)) {
+  .pill {
+    --pill-shade: oklch(from var(--pill) calc(l * 0.9) calc(c * 1.8) h);
+  }
+
+  .pill-pressed {
+    --pill-shade: oklch(from var(--pill) calc(l * 0.85) calc(c * 2) h);
+  }
+}
+
+.pill-sm,
+.pill-label {
+  font-size: 11.8px;
 }
 
 .pill-lg {

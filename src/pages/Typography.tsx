@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { Divider, Label, Section } from "../components/Page";
+import { Divider, Section } from "../components/Page";
 import { Pill } from "../components/kit/Pill";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 ! ? . … ~ & : ; ‘ , “ ” — _ @ $ < > [ ] ( ) { } / \\ # + - * % =";
@@ -126,17 +126,6 @@ export function Typography() {
             <Pill tone="pink">2026</Pill>
           </div>
         </div>
-      </Section>
-
-      <Section title="Application" notes={<p>From the deck: the big type sits on sky, the small type stays out of its way.</p>}>
-        <div className="type-apps">
-          {["type-cover", "type-hl", "type-recap"].map((f) => (
-            <figure key={f}>
-              <img src={`/brand/applications/${f}.png`} alt="" loading="lazy" />
-            </figure>
-          ))}
-        </div>
-        <Label>Cover · Poster · Editorial</Label>
       </Section>
     </>
   );

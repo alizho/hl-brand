@@ -8,6 +8,7 @@ import {
   revealEnd,
   sampleDots,
   CLOUDS_DEFAULTS,
+  SITE_PUFFS,
   type Clouds,
   type Fit,
   type HalftoneSettings,
@@ -98,7 +99,8 @@ const FACTORY: Settings = {
   speed: 1,
   loop: true,
   clouds: CLOUDS_DEFAULTS,
-  riso: RISO_DEFAULTS,
+  // A finer, softer screen and coarser grain than the site's own print.
+  riso: { ...RISO_DEFAULTS, cell: 2.5, softness: 0.48, grainSize: 2.4 },
 };
 
 const STORE_KEY = "hl-halftone-default";
@@ -703,7 +705,7 @@ export function Halftone() {
           {(clouds.mode === "scattered" || clouds.density.horizon > 0) && (
             <>
               <Slider label="Opacity" value={clouds.opacity} min={0.05} max={1} step={0.01} display={pct(clouds.opacity)} onChange={(v) => patchClouds({ opacity: v })} />
-              <Slider label="Puff size" value={1 / clouds.size} min={0.2} max={1.2} step={0.01} display={pct(CLOUDS_DEFAULTS.size / clouds.size)} onChange={(v) => patchClouds({ size: 1 / v })} />
+              <Slider label="Puff size" value={1 / clouds.size} min={0.2} max={1.2} step={0.01} display={pct(SITE_PUFFS / clouds.size)} onChange={(v) => patchClouds({ size: 1 / v })} />
             </>
           )}
           <Slider label="Edge blur" value={clouds.feather} min={0} max={1} step={0.01} display={clouds.feather === 0 ? "Site" : pct(clouds.feather)} onChange={(v) => patchClouds({ feather: v })} />
